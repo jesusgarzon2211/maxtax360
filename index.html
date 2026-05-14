@@ -1,1837 +1,949 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MaxTax360° — Tus taxes y tu negocio, en las mejores manos.</title>
-  <meta name="description" content="Formación de LLC, ITIN, EIN, taxes y bookkeeping para emprendedores latinos en USA. Tax Preparer certificado IRS. Atención en español vía WhatsApp.">
-  <meta name="theme-color" content="#0A0A0A">
-  <meta property="og:type"        content="website">
-  <meta property="og:title"       content="MaxTax360° — Tax & Business Services">
-  <meta property="og:description" content="LLC, EIN, ITIN, Taxes y Bookkeeping para latinos en USA. Tax Preparer certificado. Soporte en español.">
-  <meta property="og:image"       content="assets/images/max.png">
-  <meta property="og:locale"      content="es_US">
-  <meta name="twitter:card"       content="summary_large_image">
-  <meta name="twitter:title"      content="MaxTax360° — Tax & Business Services">
-  <meta name="twitter:description" content="LLC, EIN, ITIN, Taxes y Bookkeeping para latinos en USA. Soporte en español.">
-  <link rel="icon" type="image/png" href="assets/images/max.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- FIXED: removed duplicate display=swap param -->
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ─── TOKENS ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --black:     #0A0A0A;
-      --gold:      #F5C518;
-      --cream:     #FAF6ED;
-      --deep-gold: #B8860B;
-      --gold-line: rgba(245,197,24,.22);
-      --f-display: 'Bebas Neue', sans-serif;
-      --f-serif:   'DM Serif Display', serif;
-      --f-body:    'Manrope', sans-serif;
-      --f-mono:    'JetBrains Mono', monospace;
-      --nav-h:  72px;
-      --mw:     1200px;
-      --ease:   cubic-bezier(.22,1,.36,1);
-      --pad:    clamp(1.25rem, 5vw, 2.5rem);
-    }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      background: var(--black);
-      color: var(--cream);
-      font-family: var(--f-body);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    body.menu-open { overflow: hidden; }
-    img { max-width: 100%; display: block; }
-    a   { color: inherit; text-decoration: none; }
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-track { background: var(--black); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-line); border-radius: 2px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-
-    /* ─── UTILITIES ─── */
-    .wrap { max-width: var(--mw); margin: 0 auto; padding: 0 var(--pad); }
-    .label {
-      font-family: var(--f-mono);
-      font-size: .68rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.5);
-    }
-    .gold { color: var(--gold); }
-
-    /* ─── SCROLL REVEAL ─── */
-    .r, .r-l, .r-r {
-      opacity: 0;
-      transition: opacity .65s var(--ease), transform .65s var(--ease);
-    }
-    .r   { transform: translateY(40px); }
-    .r-l { transform: translateX(-48px); }
-    .r-r { transform: translateX(48px); }
-    .r.in, .r-l.in, .r-r.in { opacity: 1; transform: none; }
-    .d1 { transition-delay: .08s; }
-    .d2 { transition-delay: .16s; }
-    .d3 { transition-delay: .24s; }
-    .d4 { transition-delay: .32s; }
-
-    /* ─── BUTTONS ─── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      font-family: var(--f-body);
-      font-weight: 800;
-      font-size: .85rem;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-      padding: .85rem 1.75rem;
-      border-radius: 2px;
-      cursor: pointer;
-      border: none;
-      transition: transform .2s, box-shadow .2s, background .2s, border-color .2s, color .2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: var(--gold); color: var(--black); }
-    .btn-gold:hover { background: #ffd940; box-shadow: 0 10px 36px rgba(245,197,24,.32); }
-    .btn-outline { background: transparent; color: var(--cream); border: 1px solid var(--gold-line); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-
-    /* ─── NAV ─── */
-    #nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 200;
-      height: var(--nav-h);
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid transparent;
-      transition: background .4s, border-color .4s, backdrop-filter .4s;
-    }
-    #nav.stuck {
-      background: rgba(10,10,10,.92);
-      backdrop-filter: blur(18px);
-      border-color: var(--gold-line);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 1.5rem;
-    }
-    .nav-logo {
-      font-family: var(--f-display);
-      font-size: 1.8rem;
-      letter-spacing: .04em;
-      color: var(--cream);
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .nav-logo span { color: var(--gold); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-    .nav-links a {
-      font-family: var(--f-mono);
-      font-size: .65rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.55);
-      transition: color .2s;
-      white-space: nowrap;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: var(--gold);
-      color: var(--black);
-      font-family: var(--f-body);
-      font-weight: 700;
-      font-size: .82rem;
-      letter-spacing: .05em;
-      padding: .55rem 1.2rem;
-      border-radius: 2px;
-      flex-shrink: 0;
-      transition: background .2s, transform .2s;
-    }
-    .nav-wa:hover { background: #ffd940; transform: translateY(-1px); }
-    .nav-wa svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-    /* ─── HAMBURGER ─── */
-    .nav-burger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: .4rem .5rem;
-      z-index: 220;
-    }
-    .nav-burger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--cream);
-      border-radius: 2px;
-      transition: transform .35s var(--ease), opacity .25s;
-      transform-origin: center;
-    }
-    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ─── MOBILE NAV OVERLAY ─── */
-    .mobile-nav {
-      position: fixed;
-      inset: var(--nav-h) 0 0 0;
-      background: rgba(10,10,10,.97);
-      backdrop-filter: blur(20px);
-      z-index: 190;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2rem;
-      padding: 2rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .35s var(--ease);
-    }
-    .mobile-nav.open { opacity: 1; pointer-events: auto; }
-    .mobile-nav-link {
-      font-family: var(--f-display);
-      font-size: clamp(2.4rem, 9vw, 3.5rem);
-      letter-spacing: .06em;
-      color: var(--cream);
-      opacity: 0;
-      transform: translateY(18px);
-      transition: color .2s, opacity .35s var(--ease), transform .35s var(--ease);
-    }
-    .mobile-nav.open .mobile-nav-link { opacity: 1; transform: none; }
-    .mobile-nav.open .mobile-nav-link:nth-child(1) { transition-delay: .05s; }
-    .mobile-nav.open .mobile-nav-link:nth-child(2) { transition-delay: .10s; }
-    .mobile-nav.open .mobile-nav-link:nth-child(3) { transition-delay: .15s; }
-    .mobile-nav.open .mobile-nav-link:nth-child(4) { transition-delay: .20s; }
-    .mobile-nav-link:hover { color: var(--gold); }
-    .mobile-nav-wa {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      background: var(--gold);
-      color: var(--black);
-      font-family: var(--f-body);
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: .04em;
-      padding: .9rem 2rem;
-      border-radius: 2px;
-      margin-top: .5rem;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: background .2s, opacity .35s var(--ease), transform .35s var(--ease);
-      transition-delay: .25s;
-    }
-    .mobile-nav.open .mobile-nav-wa { opacity: 1; transform: none; }
-    .mobile-nav-wa:hover { background: #ffd940; }
-    .mobile-nav-wa svg { width: 20px; height: 20px; }
-
-    /* ─── TICKER ─── */
-    .ticker-outer {
-      overflow: hidden;
-      background: rgba(245,197,24,.025);
-      border-bottom: 1px solid var(--gold-line);
-      padding: .55rem 0;
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: ticker 28s linear infinite;
-    }
-    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .ticker-item {
-      white-space: nowrap;
-      padding: 0 2.5rem;
-      font-family: var(--f-mono);
-      font-size: .65rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.4);
-    }
-    .ticker-item .sep { color: var(--gold); margin: 0 .4rem; }
-
-    /* ─── SECTION BASE ─── */
-    .section { padding: clamp(4.5rem, 9vw, 8rem) 0; position: relative; }
-    .section-top { border-top: 1px solid var(--gold-line); }
-    .sec-head { text-align: center; margin-bottom: 3.5rem; }
-    .sec-title {
-      font-family: var(--f-display);
-      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
-      line-height: .95;
-      letter-spacing: .025em;
-      color: var(--cream);
-      margin-top: .6rem;
-    }
-    .sec-sub {
-      font-family: var(--f-serif);
-      font-size: 1.05rem;
-      color: rgba(250,246,237,.55);
-      max-width: 500px;
-      margin: .9rem auto 0;
-      line-height: 1.65;
-    }
-
-    /* ─── CREAM SECTIONS — light background overrides ─── */
-    .bg-cream {
-      background: var(--cream);
-      color: var(--black);
-    }
-    .bg-cream .label    { color: rgba(10,10,10,.5); }
-    .bg-cream .sec-title { color: var(--black); }
-    .bg-cream .sec-sub  { color: rgba(10,10,10,.6); }
-
-    /* Motor cards on cream */
-    .bg-cream .motores-grid { background: rgba(10,10,10,.1); border-color: rgba(10,10,10,.1); }
-    .bg-cream .motor-card { background: #fff; }
-    .bg-cream .motor-card:hover { background: #fafafa; }
-    .bg-cream .motor-card.warm { background: linear-gradient(140deg, #fff9e6, #fff); }
-    .bg-cream .motor-card.warm:hover { background: linear-gradient(140deg, #fff3cc, #fff9e6); }
-    .bg-cream .motor-num  { color: rgba(10,10,10,.4); }
-    .bg-cream .motor-icon { border-color: rgba(10,10,10,.15); color: var(--black); }
-    .bg-cream .motor-name { color: var(--black); }
-    .bg-cream .motor-desc { color: rgba(10,10,10,.6); }
-    .bg-cream .motor-list li { color: rgba(10,10,10,.72); }
-
-    /* Plan cards on cream */
-    .bg-cream .plan-card {
-      background: #fff;
-      border-color: rgba(10,10,10,.12);
-      color: var(--black);
-      box-shadow: 0 2px 16px rgba(0,0,0,.06);
-    }
-    .bg-cream .plan-card::before { background: rgba(10,10,10,.1); }
-    .bg-cream .plan-card:hover   { border-color: var(--gold); box-shadow: 0 16px 48px rgba(0,0,0,.1); }
-    .bg-cream .plan-card:hover::before { background: var(--gold); }
-    /* Featured plan = inverted black card on cream — maximum contrast */
-    .bg-cream .plan-card.featured {
-      background: var(--black);
-      border-color: var(--gold);
-      color: var(--cream);
-      box-shadow: 0 8px 40px rgba(0,0,0,.2);
-    }
-    .bg-cream .plan-card.featured::before    { background: var(--gold); }
-    .bg-cream .plan-card.featured:hover      { box-shadow: 0 20px 60px rgba(0,0,0,.28); }
-    .bg-cream .plan-tier  { color: rgba(10,10,10,.5); }
-    .bg-cream .plan-card.featured .plan-tier { color: rgba(250,246,237,.5); }
-    .bg-cream .plan-name  { color: var(--black); }
-    .bg-cream .plan-card.featured .plan-name { color: var(--cream); }
-    .bg-cream .plan-price-block { border-color: rgba(10,10,10,.12); }
-    .bg-cream .plan-card.featured .plan-price-block { border-color: rgba(245,197,24,.25); }
-    .bg-cream .plan-price sub { color: rgba(10,10,10,.45); }
-    .bg-cream .plan-card.featured .plan-price sub { color: rgba(250,246,237,.5); }
-    .bg-cream .plan-features li { color: rgba(10,10,10,.7); }
-    .bg-cream .plan-card.featured .plan-features li { color: rgba(250,246,237,.72); }
-    .bg-cream .btn-plan { border-color: rgba(10,10,10,.2); color: var(--black); }
-    .bg-cream .btn-plan:hover,
-    .bg-cream .plan-card.featured .btn-plan { background: var(--gold); border-color: var(--gold); color: var(--black); }
-    .bg-cream .plan-badge { /* already gold, stays as-is */ }
-    .bg-cream .plan-card.featured .plan-badge { background: var(--gold); color: var(--black); }
-    .bg-cream .sv-micro { color: rgba(10,10,10,.45); }
-
-    /* Contact section on cream */
-    .bg-cream .big-h          { color: var(--black); }
-    .bg-cream .contact-left p { color: rgba(10,10,10,.6); }
-    .bg-cream .ci-item         { color: rgba(10,10,10,.6); }
-    .bg-cream a.ci-item:hover  { color: var(--deep-gold); }
-    .bg-cream .form-card       { background: #fff; border-color: rgba(10,10,10,.12); }
-    .bg-cream .form-title      { color: var(--black); }
-    .bg-cream .form-note       { color: rgba(10,10,10,.5); }
-    .bg-cream .fl              { color: rgba(10,10,10,.55); }
-    .bg-cream .fi {
-      background: rgba(255,255,255,.95);
-      border-color: rgba(10,10,10,.18);
-      color: var(--black);
-    }
-    .bg-cream .fi:focus      { border-color: var(--gold); background: #fffcf0; }
-    .bg-cream .fi::placeholder { color: rgba(10,10,10,.3); }
-    .bg-cream select.fi {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230A0A0A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right .95rem center;
-      background-color: rgba(255,255,255,.95);
-      padding-right: 2.5rem;
-    }
-    .bg-cream select.fi option { background: #fff; color: var(--black); }
-    .bg-cream .fi.err  { border-color: #c0392b; background: rgba(192,57,43,.05); }
-    .bg-cream .field-err { color: #c0392b; }
-    .bg-cream .privacy-note { color: rgba(10,10,10,.4); }
-    .bg-cream .form-success .fs-title { color: var(--deep-gold); }
-    .bg-cream .form-success .fs-sub   { color: rgba(10,10,10,.65); }
-
-    /* ─── HERO ─── */
-    .hero-section {
-      position: relative;
-      overflow: hidden;
-      min-height: calc(100svh - var(--nav-h) - 38px);
-      display: flex;
-      flex-direction: column;
-      background: var(--black);
-    }
-    /* Ambient glow — fixed layer (dots handled by parallax div) */
-    .hero-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 55% 65% at 72% 45%, rgba(245,197,24,.09) 0%, transparent 68%),
-        radial-gradient(ellipse 30% 40% at 15% 80%, rgba(245,197,24,.04) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    /* Parallax texture layer — moves on scroll via JS */
-    .hero-parallax-bg {
-      position: absolute;
-      inset: -20% 0;
-      background:
-        radial-gradient(ellipse 70% 60% at 65% 50%, rgba(245,197,24,.08) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 50% at 20% 70%, rgba(245,197,24,.04) 0%, transparent 55%),
-        radial-gradient(rgba(245,197,24,.06) 1px, transparent 1px);
-      background-size: auto, auto, 24px 24px;
-      will-change: transform;
-      pointer-events: none;
-      z-index: 0;
-      transition: transform 0.1s linear;
-    }
-    .hero-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr .9fr;
-      align-items: center;
-      gap: 2rem;
-      padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem);
-      position: relative;
-      z-index: 1;
-    }
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-      margin-bottom: 1.5rem;
-    }
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 2rem; height: 1px;
-      background: var(--gold);
-    }
-    .hero-h1 {
-      font-family: var(--f-display);
-      font-size: clamp(3.8rem, 6.8vw, 7.4rem);
-      line-height: .93;
-      letter-spacing: .015em;
-      color: var(--cream);
-      margin-bottom: 1.4rem;
-    }
-    .hero-h1 em { font-style: normal; color: var(--gold); display: block; }
-    .hero-lead {
-      font-family: var(--f-serif);
-      font-size: clamp(1rem, 1.7vw, 1.2rem);
-      color: rgba(250,246,237,.55);
-      max-width: 420px;
-      line-height: 1.65;
-      margin-bottom: 2.25rem;
-    }
-    .hero-ctas { display: flex; gap: .9rem; flex-wrap: wrap; margin-bottom: .9rem; }
-    /* Urgency text under CTAs */
-    .hero-urgency {
-      font-family: var(--f-mono);
-      font-size: .65rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.45);
-      margin-bottom: 1.75rem;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-    }
-    .hero-urgency::before {
-      content: '';
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%,100% { opacity:1; transform:scale(1); }
-      50%      { opacity:.3; transform:scale(.5); }
-    }
-    /* Trust credential pill */
-    .hero-trust {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .45rem 1rem;
-      border: 1px solid var(--gold-line);
-      border-radius: 100px;
-      font-family: var(--f-mono);
-      font-size: .68rem;
-      letter-spacing: .1em;
-      color: rgba(250,246,237,.5);
-    }
-    .hero-trust::before {
-      content: '';
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-
-    /* MAX mascot — right side only, height-constrained */
-    .hero-mascot {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem 2rem 3rem;
-    }
-    .mascot-wrap {
-      position: relative;
-      animation: float 7s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(-22px); }
-    }
-    .mascot-img-wrap {
-      position: relative;
-      z-index: 2;
-      background: transparent;
-      isolation: isolate;
-    }
-    .mascot-img {
-      height: clamp(200px, 36vh, 380px);
-      width: auto;
-      max-width: 100%;
-      position: relative;
-      mix-blend-mode: normal;
-      isolation: isolate;
-      background: transparent;
-      filter: drop-shadow(0 24px 56px rgba(245,197,24,.22)) drop-shadow(0 4px 14px rgba(0,0,0,.5));
-    }
-    .mascot-glow {
-      position: absolute;
-      inset: -10% -5%;
-      background: radial-gradient(circle, rgba(245,197,24,.13) 0%, transparent 65%);
-      border-radius: 50%;
-      z-index: 1;
-    }
-    .mascot-ring {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      width: 115%; height: 115%;
-      border: 1px dashed rgba(245,197,24,.18);
-      border-radius: 50%;
-      animation: spin 35s linear infinite;
-      z-index: 0;
-    }
-    @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
-    .chip {
-      position: absolute;
-      background: rgba(10,10,10,.92);
-      border: 1px solid var(--gold-line);
-      backdrop-filter: blur(10px);
-      border-radius: 8px;
-      padding: .55rem .95rem;
-      z-index: 10;
-    }
-    .chip .c-val {
-      font-family: var(--f-display);
-      font-size: 1.35rem;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .chip .c-lbl {
-      font-family: var(--f-mono);
-      font-size: .58rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.5);
-    }
-    .chip-1 { top: 12%; left: -14%; }
-    .chip-2 { bottom: 14%; right: -14%; }
-
-    /* ─── STATS STRIP ─── */
-    .stats-strip {
-      border-top: 1px solid var(--gold-line);
-      background: var(--black);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      position: relative;
-      z-index: 1;
-    }
-    .stat-item {
-      padding: 1.6rem 0;
-      text-align: center;
-      border-right: 1px solid var(--gold-line);
-    }
-    .stat-item:last-child { border-right: none; }
-    .stat-item .s-num {
-      font-family: var(--f-display);
-      font-size: clamp(2.4rem, 4vw, 3.2rem);
-      color: var(--gold);
-      line-height: 1;
-      letter-spacing: .02em;
-    }
-    .stat-item .s-lbl {
-      font-family: var(--f-mono);
-      font-size: .62rem;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.5);
-      margin-top: .25rem;
-    }
-
-    /* ─── DOS MOTORES ─── */
-    .motores-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5px;
-      background: var(--gold-line);
-      border: 1px solid var(--gold-line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .motor-card {
-      background: #0d0d0d;
-      padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
-      transition: background .3s;
-    }
-    .motor-card:hover { background: #101010; }
-    .motor-card.warm {
-      background: linear-gradient(140deg, #1c1500 0%, #131100 100%);
-    }
-    .motor-card.warm:hover {
-      background: linear-gradient(140deg, #231b00 0%, #181400 100%);
-    }
-    .motor-num {
-      font-family: var(--f-mono);
-      font-size: .65rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.4);
-      margin-bottom: .9rem;
-    }
-    .motor-icon {
-      width: 46px; height: 46px;
-      border: 1px solid var(--gold-line);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 1.4rem;
-    }
-    .motor-card.warm .motor-icon { border-color: rgba(245,197,24,.4); }
-    .motor-name {
-      font-family: var(--f-display);
-      font-size: 2.1rem;
-      letter-spacing: .04em;
-      color: var(--cream);
-      margin-bottom: .45rem;
-    }
-    .motor-name span { color: var(--gold); }
-    .motor-desc { font-size: .92rem; color: rgba(250,246,237,.55); line-height: 1.72; margin-bottom: 2rem; }
-    .motor-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
-    .motor-list li {
-      display: flex;
-      align-items: center;
-      gap: .7rem;
-      font-size: .88rem;
-      color: rgba(250,246,237,.72);
-    }
-    .motor-list li::before { content: '▸'; color: var(--gold); font-size: .7rem; flex-shrink: 0; }
-
-    /* ─── SERVICIOS PUNTUALES ─── */
-    .sv-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1px;
-      background: var(--gold-line);
-      border: 1px solid var(--gold-line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    a.sv-card {
-      background: #0d0d0d;
-      padding: 1.75rem 1.75rem 2rem;
-      position: relative;
-      transition: background .3s;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    a.sv-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--gold);
-      transition: width .45s var(--ease);
-    }
-    a.sv-card:hover { background: #111; }
-    a.sv-card:hover::after { width: 100%; }
-    .sv-cat {
-      font-family: var(--f-mono);
-      font-size: .6rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.5);
-      margin-bottom: .65rem;
-    }
-    .sv-name {
-      font-family: var(--f-serif);
-      font-size: 1.02rem;
-      color: var(--cream);
-      line-height: 1.3;
-      flex: 1;
-      margin-bottom: .85rem;
-    }
-    .sv-price {
-      font-family: var(--f-display);
-      font-size: 2.1rem;
-      color: var(--gold);
-      letter-spacing: .02em;
-      line-height: 1;
-    }
-    .sv-price sup { font-size: .95rem; vertical-align: super; }
-    /* Micro-copy benefit line */
-    .sv-micro {
-      font-family: var(--f-mono);
-      font-size: .6rem;
-      letter-spacing: .08em;
-      color: rgba(250,246,237,.4);
-      margin-top: .4rem;
-    }
-    .sv-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .3rem;
-      margin-top: 1rem;
-      font-family: var(--f-mono);
-      font-size: .68rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.5);
-      transition: color .2s;
-    }
-    a.sv-card:hover .sv-link { color: var(--gold); }
-
-    /* ─── BOOKKEEPING ─── */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-    .plan-card {
-      border: 1px solid var(--gold-line);
-      border-radius: 4px;
-      padding: 2.25rem 1.75rem;
-      background: #0d0d0d;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .35s var(--ease), border-color .3s, box-shadow .35s;
-    }
-    .plan-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold-line);
-      transition: background .3s;
-    }
-    .plan-card:hover { transform: translateY(-9px); border-color: rgba(245,197,24,.5); box-shadow: 0 22px 60px rgba(245,197,24,.1); }
-    .plan-card:hover::before { background: var(--gold); }
-    .plan-card.featured { border-color: var(--gold); background: linear-gradient(155deg, #151200 0%, #0d0d0d 100%); }
-    .plan-card.featured::before { background: var(--gold); }
-    .plan-badge {
-      position: absolute;
-      top: 1.2rem; right: 1.2rem;
-      background: var(--gold);
-      color: var(--black);
-      font-family: var(--f-mono);
-      font-size: .58rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      padding: .2rem .65rem;
-      border-radius: 2px;
-    }
-    .plan-tier {
-      font-family: var(--f-mono);
-      font-size: .65rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: rgba(250,246,237,.4);
-      margin-bottom: .6rem;
-    }
-    .plan-name {
-      font-family: var(--f-display);
-      font-size: 2rem;
-      letter-spacing: .04em;
-      color: var(--cream);
-      margin-bottom: .25rem;
-    }
-    .plan-micro {
-      font-family: var(--f-mono);
-      font-size: .6rem;
-      letter-spacing: .08em;
-      color: rgba(250,246,237,.4);
-      margin-bottom: 1.2rem;
-    }
-    .plan-price-block {
-      padding: 1.2rem 0;
-      border-top: 1px solid var(--gold-line);
-      border-bottom: 1px solid var(--gold-line);
-      margin-bottom: 1.5rem;
-    }
-    .plan-price { font-family: var(--f-display); font-size: 3.4rem; color: var(--gold); line-height: 1; }
-    .plan-price sup { font-size: 1.4rem; }
-    .plan-price sub {
-      font-family: var(--f-mono);
-      font-size: .7rem;
-      letter-spacing: .1em;
-      color: rgba(250,246,237,.45);
-      vertical-align: baseline;
-    }
-    .plan-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: .7rem;
-      flex: 1;
-      margin-bottom: 1.75rem;
-    }
-    .plan-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: .65rem;
-      font-size: .86rem;
-      color: rgba(250,246,237,.7);
-      line-height: 1.4;
-    }
-    .plan-features li svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 2px; color: var(--gold); }
-    .btn-plan {
-      display: block;
-      text-align: center;
-      padding: .8rem;
-      border-radius: 2px;
-      font-family: var(--f-body);
-      font-weight: 700;
-      font-size: .82rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      border: 1px solid var(--gold-line);
-      color: var(--cream);
-      transition: background .2s, border-color .2s, color .2s;
-    }
-    .btn-plan:hover, .plan-card.featured .btn-plan {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--black);
-    }
-
-    /* ─── CONFIANZA ─── */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-    .trust-card {
-      border: 1px solid var(--gold-line);
-      border-radius: 4px;
-      padding: 2.25rem 1.5rem;
-      text-align: center;
-      transition: border-color .3s, background .3s;
-    }
-    .trust-card:hover { border-color: rgba(245,197,24,.45); background: rgba(245,197,24,.025); }
-    .trust-icon { font-size: 2.3rem; margin-bottom: 1.1rem; display: block; }
-    .trust-name { font-family: var(--f-display); font-size: 1.35rem; letter-spacing: .06em; color: var(--gold); margin-bottom: .45rem; }
-    .trust-desc { font-size: .85rem; color: rgba(250,246,237,.55); line-height: 1.6; }
-    .ptin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      margin-top: 1rem;
-      padding: .35rem .85rem;
-      border: 1px solid var(--gold-line);
-      border-radius: 2px;
-      font-family: var(--f-mono);
-      font-size: .6rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .ptin-badge::before {
-      content: '';
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-    /* Trust statement replacing testimonials */
-    .trust-statement {
-      text-align: center;
-      padding: 2.25rem;
-      border: 1px solid var(--gold-line);
-      border-radius: 4px;
-      background: rgba(245,197,24,.03);
-    }
-    .trust-statement p {
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      color: rgba(250,246,237,.65);
-      letter-spacing: .02em;
-      line-height: 1.6;
-    }
-    .trust-statement p span { color: var(--gold); }
-
-    /* ─── FAQ ─── */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      background: var(--gold-line);
-      border: 1px solid var(--gold-line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    details.faq-item { background: #0d0d0d; }
-    details.faq-item[open] { background: #101010; }
-    details.faq-item summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.4rem 1.75rem;
-      font-family: var(--f-body);
-      font-weight: 600;
-      font-size: .95rem;
-      color: var(--cream);
-      cursor: pointer;
-      list-style: none;
-      user-select: none;
-      transition: color .2s;
-    }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: '+';
-      font-family: var(--f-display);
-      font-size: 1.5rem;
-      color: var(--gold);
-      flex-shrink: 0;
-      line-height: 1;
-      transition: transform .3s var(--ease);
-    }
-    details.faq-item[open] summary::after { transform: rotate(45deg); }
-    details.faq-item summary:hover { color: var(--gold); }
-    .faq-answer {
-      padding: 0 1.75rem 1.5rem;
-      border-top: 1px solid var(--gold-line);
-      padding-top: 1.1rem;
-      font-size: .9rem;
-      color: rgba(250,246,237,.6);
-      line-height: 1.75;
-    }
-
-    /* ─── CONTACTO ─── */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: start;
-    }
-    .contact-left .big-h {
-      font-family: var(--f-display);
-      font-size: clamp(2.8rem, 5vw, 4.4rem);
-      line-height: .93;
-      color: var(--cream);
-      margin: 1.1rem 0 1.4rem;
-    }
-    .contact-left .big-h span { color: var(--gold); display: block; }
-    .contact-left p { font-size: .92rem; color: rgba(250,246,237,.55); line-height: 1.72; margin-bottom: 1.75rem; }
-    .wa-big {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      background: var(--gold);
-      color: var(--black);
-      font-family: var(--f-body);
-      font-weight: 800;
-      font-size: .95rem;
-      letter-spacing: .05em;
-      padding: .95rem 1.85rem;
-      border-radius: 2px;
-      transition: background .2s, transform .2s, box-shadow .2s;
-    }
-    .wa-big:hover { background: #ffd940; transform: translateY(-2px); box-shadow: 0 10px 36px rgba(245,197,24,.3); }
-    .wa-big svg { width: 20px; height: 20px; }
-    .contact-info-list { margin-top: 1.75rem; display: flex; flex-direction: column; gap: .6rem; }
-    .ci-item {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      font-family: var(--f-mono);
-      font-size: .72rem;
-      letter-spacing: .08em;
-      color: rgba(250,246,237,.5);
-      transition: color .2s;
-    }
-    .ci-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-    a.ci-item:hover { color: var(--gold); }
-    .form-card { background: #0d0d0d; border: 1px solid var(--gold-line); border-radius: 4px; padding: 2.25rem; }
-    .form-title { font-family: var(--f-display); font-size: 1.65rem; letter-spacing: .05em; color: var(--cream); margin-bottom: .2rem; }
-    .form-note { font-size: .8rem; color: rgba(250,246,237,.45); margin-bottom: 1.75rem; }
-    .fg { margin-bottom: 1.1rem; }
-    .fl { display: block; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(250,246,237,.5); margin-bottom: .4rem; }
-    /* font-size: 1rem prevents iOS auto-zoom on tap */
-    .fi {
-      width: 100%;
-      background: rgba(255,255,255,.03);
-      border: 1px solid var(--gold-line);
-      border-radius: 2px;
-      padding: .7rem .95rem;
-      color: var(--cream);
-      font-family: var(--f-body);
-      font-size: 1rem;
-      outline: none;
-      -webkit-appearance: none;
-      transition: border-color .2s, background .2s;
-    }
-    .fi:focus { border-color: var(--gold); background: rgba(245,197,24,.035); }
-    .fi::placeholder { color: rgba(250,246,237,.25); }
-    textarea.fi { resize: vertical; min-height: 90px; }
-    select.fi {
-      cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F5C518' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right .95rem center;
-      padding-right: 2.5rem;
-    }
-    select.fi option { background: #1a1a1a; color: var(--cream); }
-    .fi.err { border-color: #e05555; background: rgba(224,85,85,.05); }
-    .field-err { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .08em; color: #e07070; margin-top: .35rem; display: none; }
-    .field-err.show { display: block; }
-    .form-success { display: none; text-align: center; padding: 2.5rem 1.5rem; }
-    .form-success.show { display: block; }
-    .form-success .fs-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-    .form-success .fs-title { font-family: var(--f-display); font-size: 1.8rem; letter-spacing: .05em; color: var(--gold); margin-bottom: .5rem; }
-    .form-success .fs-sub { font-size: .88rem; color: rgba(250,246,237,.55); line-height: 1.6; }
-    .privacy-note { font-family: var(--f-mono); font-size: .6rem; letter-spacing: .07em; color: rgba(250,246,237,.3); text-align: center; margin-top: .75rem; line-height: 1.5; }
-    .btn-submit { width: 100%; margin-top: .4rem; }
-
-    /* ─── FOOTER ─── */
-    footer { border-top: 1px solid var(--gold-line); padding: 3rem 0 2rem; background: var(--black); }
-    .footer-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; }
-    .footer-logo { font-family: var(--f-display); font-size: 1.6rem; letter-spacing: .04em; color: var(--cream); }
-    .footer-logo span { color: var(--gold); }
-    .footer-tag { font-family: var(--f-mono); font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(250,246,237,.4); margin-top: .2rem; }
-    .footer-center { text-align: center; font-family: var(--f-display); font-size: 4rem; color: var(--gold); opacity: .08; letter-spacing: .05em; user-select: none; }
-    .footer-links { display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
-    .footer-links a { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(250,246,237,.45); display: flex; align-items: center; gap: .4rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--gold); }
-    .footer-links svg { width: 13px; height: 13px; }
-    .footer-bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(245,197,24,.06); display: flex; justify-content: space-between; align-items: center; }
-    .footer-legal { font-family: var(--f-mono); font-size: .6rem; letter-spacing: .07em; color: rgba(250,246,237,.25); line-height: 1.65; }
-
-    /* ─── FLOATING WHATSAPP FAB ─── */
-    @keyframes pulse-fab {
-      0%   { box-shadow: 0 6px 30px rgba(245,197,24,.45), 0 0 0 0 rgba(245,197,24,.5), 0 2px 8px rgba(0,0,0,.5); }
-      70%  { box-shadow: 0 6px 30px rgba(245,197,24,.3),  0 0 0 16px rgba(245,197,24,0), 0 2px 8px rgba(0,0,0,.5); }
-      100% { box-shadow: 0 6px 30px rgba(245,197,24,.45), 0 0 0 0 rgba(245,197,24,0), 0 2px 8px rgba(0,0,0,.5); }
-    }
-    .fab-wa {
-      position: fixed;
-      bottom: 1.75rem;
-      right: 1.75rem;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-      background: var(--gold);
-      color: var(--black);
-      font-family: var(--f-body);
-      font-weight: 800;
-      font-size: .8rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: .85rem 1.4rem;
-      border-radius: 100px;
-      white-space: nowrap;
-      animation: pulse-fab 2.5s ease-out infinite;
-      transition: transform .2s, background .2s;
-    }
-    .fab-wa:hover {
-      transform: translateY(-3px);
-      background: #ffd940;
-      animation: none; /* stop pulse on hover */
-      box-shadow: 0 12px 44px rgba(245,197,24,.55);
-    }
-    .fab-wa svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; padding-top: 2.5rem; }
-      .hero-eyebrow { justify-content: center; }
-      .hero-lead { margin-left: auto; margin-right: auto; }
-      .hero-ctas { justify-content: center; }
-      .hero-urgency { justify-content: center; }
-      .hero-trust { margin: 0 auto; }
-      /* headline comes first on mobile — no order:-1 on mascot */
-      .hero-mascot { padding: 1rem 1rem 0; }
-      .motores-grid { grid-template-columns: 1fr; }
-      .plans-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
-      .plan-card.featured { order: -1; }
-      .trust-grid { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .footer-row { grid-template-columns: 1fr; text-align: center; }
-      .footer-links { align-items: center; }
-      .footer-center { display: none; }
-      .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
-    }
-
-    @media (max-width: 768px) {
-      /* Show hamburger, hide desktop nav */
-      .nav-burger { display: flex; }
-      .nav-links   { display: none; }
-      .nav-wa      { display: none; } /* FAB handles mobile contact */
-      /* MAX: mobile height max 280px */
-      .mascot-img  { height: clamp(180px, 55vw, 280px); }
-      .chip        { display: none; }
-      /* FAB: icon-only circle on mobile, larger touch target */
-      .fab-wa .fab-text { display: none; }
-      .fab-wa { padding: 1.1rem; border-radius: 50%; bottom: 1.25rem; right: 1.25rem; }
-    }
-
-    @media (max-width: 600px) {
-      .stats-strip  { grid-template-columns: 1fr; }
-      .stat-item    { border-right: none; border-bottom: 1px solid var(--gold-line); }
-      .stat-item:last-child { border-bottom: none; }
-      .trust-grid   { grid-template-columns: 1fr; }
-      .btn { width: 100%; justify-content: center; }
-      .hero-ctas .btn-outline { order: 1; } /* primary CTA first */
-      .hero-ctas .btn-gold    { order: 0; }
-    }
-
-    /* ─── REDUCED MOTION ─── */
-    @media (prefers-reduced-motion: reduce) {
-      .mascot-wrap, .mascot-ring, .ticker-track, .fab-wa, .hero-parallax-bg { animation: none !important; }
-      .hero-parallax-bg { transform: none !important; transition: none !important; }
-      .fab-wa { box-shadow: 0 6px 30px rgba(245,197,24,.45), 0 2px 8px rgba(0,0,0,.5); }
-      .r, .r-l, .r-r { opacity: 1; transform: none; transition: none; }
-      * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaxTax360° | Tax & Business Services en Español | Florida</title>
+<meta name="description" content="Tax Preparer registrado en el IRS. LLC, ITIN, bookkeeping mensual y taxes para emprendedores latinos en EE.UU. Servicio 100% virtual en español.">
+<meta name="keywords" content="tax preparer latino, LLC Florida, ITIN application, bookkeeping español, taxes latinos USA">
+<meta property="og:title" content="MaxTax360° | Tax & Business Services">
+<meta property="og:description" content="Tu equipo de taxes y bookkeeping en español. Tax Preparer IRS + Enrolled Agent.">
+<meta property="og:url" content="https://polite-genie-d61f17.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_US">
+<meta property="og:image" content="assets/images/max.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="assets/images/max.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0A0A0A;--gold:#F5C518;--cream:#FAF6ED;--deep-gold:#B8860B;--grey:#6b6b6b;--card:#141414;--card2:#1a1a1a;--gl:rgba(245,197,24,.15);--gl2:rgba(245,197,24,.08);--fd:'Bebas Neue',sans-serif;--fs:'DM Serif Display',serif;--fb:'Manrope',sans-serif;--fm:'JetBrains Mono',monospace;--nav:70px;--mw:1200px;--px:clamp(1rem,5vw,2.5rem);--ease:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--cream);font-family:var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;background:none;font-family:inherit}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--gl);border-radius:2px}::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+.wrap{max-width:var(--mw);margin:0 auto;padding:0 var(--px)}
+.label{font-family:var(--fm);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.8}
+.section{padding:clamp(4rem,8vw,7rem) 0;position:relative}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-title{font-family:var(--fd);font-size:clamp(2.4rem,5vw,4.5rem);line-height:.95;letter-spacing:.02em;color:var(--cream);margin-top:.5rem}
+.sec-sub{font-family:var(--fs);font-style:italic;font-size:clamp(.95rem,1.5vw,1.15rem);color:rgba(250,246,237,.55);max-width:520px;margin:.9rem auto 0;line-height:1.6}
+.gold{color:var(--gold)}
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.on,.rv-l.on,.rv-r.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fb);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 1.75rem;border-radius:2px;transition:all .2s var(--ease);cursor:pointer;border:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--black)}.btn-gold:hover{background:#ffd940;box-shadow:0 8px 32px rgba(245,197,24,.35)}
+.btn-outline{background:transparent;color:var(--cream);border:1.5px solid rgba(250,246,237,.35)}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-dark{background:transparent;color:var(--black);border:1.5px solid rgba(10,10,10,.2)}.btn-dark:hover{border-color:var(--gold);color:var(--deep-gold)}
+/* Nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav);display:flex;align-items:center;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+#nav.scrolled{background:rgba(10,10,10,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--gl)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%}
+.nav-logo{font-family:var(--fd);font-size:1.75rem;letter-spacing:.04em;line-height:1;flex-shrink:0}.nav-logo .t{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,237,.55);transition:color .2s}.nav-links a:hover{color:var(--gold)}
+.nav-wa{display:inline-flex;align-items:center;gap:.45rem;background:var(--gold);color:var(--black);font-family:var(--fb);font-weight:700;font-size:.78rem;letter-spacing:.05em;padding:.5rem 1.1rem;border-radius:2px;flex-shrink:0;transition:background .2s,transform .2s}
+.nav-wa:hover{background:#ffd940;transform:translateY(-1px)}.nav-wa svg{width:15px;height:15px}
+.burger{display:none;flex-direction:column;gap:5px;padding:.4rem .5rem;z-index:220}
+.burger span{display:block;width:22px;height:2px;background:var(--cream);border-radius:2px;transition:transform .32s var(--ease),opacity .25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Mobile nav */
+.mob-nav{position:fixed;inset:var(--nav) 0 0 0;background:rgba(10,10,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:190;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:2rem;opacity:0;pointer-events:none;transition:opacity .32s var(--ease)}
+.mob-nav.open{opacity:1;pointer-events:auto}
+.mob-link{font-family:var(--fd);font-size:clamp(2.5rem,9vw,3.5rem);letter-spacing:.06em;color:var(--cream);opacity:0;transform:translateY(16px);transition:color .2s,opacity .3s var(--ease),transform .3s var(--ease)}
+.mob-nav.open .mob-link{opacity:1;transform:none}.mob-link:hover{color:var(--gold)}
+.mob-nav.open .mob-link:nth-child(1){transition-delay:.05s}.mob-nav.open .mob-link:nth-child(2){transition-delay:.1s}.mob-nav.open .mob-link:nth-child(3){transition-delay:.15s}.mob-nav.open .mob-link:nth-child(4){transition-delay:.2s}
+.mob-wa{display:flex;align-items:center;gap:.6rem;background:var(--gold);color:var(--black);font-family:var(--fb);font-weight:800;font-size:1rem;letter-spacing:.04em;padding:.9rem 2rem;border-radius:2px;margin-top:.5rem;opacity:0;transform:translateY(16px);transition:background .2s,opacity .32s var(--ease),transform .32s var(--ease);transition-delay:.25s}
+.mob-nav.open .mob-wa{opacity:1;transform:none}.mob-wa:hover{background:#ffd940}.mob-wa svg{width:20px;height:20px}
+/* Ticker */
+.ticker{overflow:hidden;background:rgba(245,197,24,.04);border-bottom:1px solid var(--gl);padding:.55rem 0}
+.ticker-track{display:flex;width:max-content;animation:ticker 32s linear infinite}.ticker-track:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{white-space:nowrap;padding:0 2.5rem;font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8}
+.ts{opacity:.4;margin:0 .25rem}
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:58fr 42fr;overflow:hidden;padding-top:var(--nav)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 45%,rgba(245,197,24,.08) 0%,transparent 65%),radial-gradient(ellipse 35% 45% at 15% 75%,rgba(245,197,24,.04) 0%,transparent 55%);pointer-events:none;z-index:0}
+.hero-l{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero-eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem}
+.hero-eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--gold)}
+.hero-h1{margin-bottom:1.5rem}
+.h1-bebas{display:block;font-family:var(--fd);font-size:clamp(4rem,7.5vw,8rem);line-height:.92;letter-spacing:.01em;color:var(--cream)}
+.h1-serif{display:block;font-family:var(--fs);font-style:italic;font-size:clamp(2.8rem,5.5vw,6rem);line-height:1;color:var(--gold);margin-top:.1em}
+.word{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}.word.on{opacity:1;transform:none}
+.hero-lead{font-size:clamp(.95rem,1.5vw,1.1rem);color:rgba(250,246,237,.6);line-height:1.72;max-width:440px;margin-bottom:2rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.badge{font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,197,24,.35);padding:.3rem .85rem;border-radius:100px}
+.hero-ctas{display:flex;gap:.85rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.urgency{display:flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,246,237,.45)}
+.udot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pdot 2s ease-in-out infinite}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+/* Hero right */
+.hero-r{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,197,24,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,197,24,.03) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse 85% 85% at 55% 45%,black 0%,transparent 100%);mask-image:radial-gradient(ellipse 85% 85% at 55% 45%,black 0%,transparent 100%);pointer-events:none}
+.hglow{position:absolute;bottom:0;left:0;right:0;height:65%;background:radial-gradient(ellipse 60% 50% at 50% 80%,rgba(245,197,24,.12) 0%,transparent 65%);pointer-events:none;z-index:1}
+.hwm{position:absolute;bottom:-5%;right:-5%;font-family:var(--fd);font-size:35vw;color:rgba(245,197,24,.04);line-height:1;pointer-events:none;z-index:0;user-select:none}
+.max-w{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center}
+.mbub{background:var(--black);border:1px solid rgba(245,197,24,.45);border-radius:12px;padding:.45rem 1rem;font-family:var(--fb);font-style:italic;font-size:.85rem;color:var(--cream);white-space:nowrap;margin-bottom:.75rem;position:relative}
+.mbub::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--black);border-right:1px solid rgba(245,197,24,.45);border-bottom:1px solid rgba(245,197,24,.45)}
+.max-img{max-height:180px;width:auto;display:block;filter:drop-shadow(0 0 28px rgba(245,197,24,.28)) drop-shadow(0 4px 14px rgba(0,0,0,.65));animation:flt 4s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.5) 18%,black 35%);mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.5) 18%,black 35%);mix-blend-mode:multiply}
+@keyframes flt{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+/* Stats */
+.stats{background:var(--black);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl)}
+.stats-g{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat-c{padding:1.75rem 0;text-align:center;border-right:1px solid var(--gl)}.stat-c:last-child{border-right:none}
+.snum{font-family:var(--fd);font-size:clamp(2.2rem,4vw,3.2rem);color:var(--gold);line-height:1;letter-spacing:.02em}
+.slbl{font-family:var(--fm);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,237,.5);margin-top:.2rem}
+/* Calculator */
+.calc-s{background:var(--black);padding:clamp(4rem,8vw,7rem) 0}
+.calc-in{max-width:760px;margin:0 auto;text-align:center;padding:0 var(--px)}
+.calc-title{font-family:var(--fd);font-size:clamp(2.4rem,5vw,4rem);color:var(--cream);line-height:.95;letter-spacing:.02em}
+.calc-sub{font-family:var(--fs);font-style:italic;font-size:1.1rem;color:rgba(250,246,237,.5);margin:.75rem 0 2.5rem}
+.sl-wrap{margin-bottom:2.5rem;text-align:left}
+.sl-lbl{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;display:block}
+.sl-val{font-family:var(--fd);font-size:2.2rem;color:var(--cream);margin-bottom:.9rem;display:block}
+input[type=range].gr{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:linear-gradient(to right,var(--gold) var(--pct,8.16%),rgba(255,255,255,.1) var(--pct,8.16%));outline:none;cursor:pointer}
+input[type=range].gr::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 0 4px rgba(245,197,24,.2),0 2px 8px rgba(0,0,0,.4)}
+input[type=range].gr::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);cursor:pointer;border:none;box-shadow:0 0 0 4px rgba(245,197,24,.2)}
+.calc-res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--gl);border:1px solid var(--gl);border-radius:4px;overflow:hidden;margin-bottom:2rem}
+.cc{background:var(--card);padding:1.75rem 1rem;text-align:center}
+.cc.sav{background:#0f0e00}
+.cc-lbl{font-family:var(--fm);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,237,.45);margin-bottom:.5rem}
+.cc-num{font-family:var(--fd);font-size:clamp(1.8rem,3.5vw,2.8rem);color:rgba(250,246,237,.4);line-height:1}
+.cc.opt .cc-num{color:var(--gold)}.cc.sav .cc-num{font-size:clamp(2.2rem,4.5vw,3.5rem);color:var(--gold)}
+.calc-note{font-family:var(--fm);font-size:.58rem;letter-spacing:.06em;color:rgba(250,246,237,.22);margin-top:1.25rem;line-height:1.5}
+/* Dos Motores */
+.mot-s{background:var(--cream)}
+.mot-s .sec-title,.mot-s .label~.sec-title{color:var(--black)}
+.mot-s .sec-sub{color:rgba(10,10,10,.55)}.mot-s .label{color:rgba(10,10,10,.5);opacity:1}
+.mot-g{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:rgba(10,10,10,.12);border:1px solid rgba(10,10,10,.12);border-radius:4px;overflow:hidden}
+.mot{background:#fff;padding:clamp(2rem,4vw,3rem) clamp(1.5rem,3vw,2.5rem)}.mot.warm{background:linear-gradient(140deg,#fffbe8,#fff)}
+.mot-badge{font-family:var(--fm);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(10,10,10,.4);margin-bottom:1rem}
+.mot-icon{width:44px;height:44px;border:1px solid rgba(10,10,10,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:var(--gold)}.mot-icon svg{width:22px;height:22px}
+.mot-title{font-family:var(--fd);font-size:1.9rem;letter-spacing:.04em;color:var(--black);margin-bottom:.4rem}.mot-title span{color:var(--gold)}
+.mot-desc{font-size:.9rem;color:rgba(10,10,10,.6);line-height:1.7;margin-bottom:1.75rem;font-weight:300}
+.mot-list{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.mot-list li{display:flex;align-items:center;gap:.65rem;font-size:.88rem;color:rgba(10,10,10,.7)}.mot-list li svg{width:14px;height:14px;color:var(--gold);flex-shrink:0}
+.mot-cta{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.5rem;font-family:var(--fm);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-gold);transition:gap .2s}.mot-cta:hover{gap:.65rem}
+/* Servicios */
+.sv-s{background:var(--black)}
+.sv-mix{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.sv-bb{font-family:var(--fd);font-size:clamp(2.4rem,5vw,4.5rem);color:var(--cream);letter-spacing:.02em;line-height:.95}
+.sv-sr{font-family:var(--fs);font-style:italic;font-size:clamp(1.6rem,3.5vw,3rem);color:var(--gold)}
+.cat-b{margin-bottom:3.5rem}
+.cat-h{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem}
+.cat-n{font-family:var(--fd);font-size:1.5rem;color:var(--gold);opacity:.6;line-height:1}
+.cat-ico{color:var(--gold)}.cat-ico svg{width:18px;height:18px}
+.cat-lbl{font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.8}
+.cat-p{font-family:var(--fs);font-style:italic;font-size:clamp(.9rem,1.4vw,1.05rem);color:rgba(250,246,237,.45);margin-bottom:1.25rem;padding-left:2.5rem}
+.cr{display:grid;gap:1px;background:var(--gl);border:1px solid var(--gl);border-radius:4px;overflow:hidden}
+.cr.c2{grid-template-columns:1fr 1fr}.cr.c3{grid-template-columns:1fr 1fr 1fr}.cr.c4{grid-template-columns:repeat(4,1fr)}
+.cr.cmp .sc{padding:1.2rem 1.5rem;flex-direction:row;align-items:center;gap:1.5rem}
+.cr.cmp .sc-price{font-size:1.6rem}.cr.cmp .sc-sep,.cr.cmp .sc-micro{display:none}
+.sc{background:var(--card);padding:1.6rem 1.75rem 1.9rem;position:relative;display:flex;flex-direction:column;transition:background .25s;text-decoration:none}
+.sc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .4s var(--ease)}
+.sc:hover{background:var(--card2)}.sc:hover::after{width:100%}
+.sc.ft{background:#0d0c00;border:1px solid rgba(245,197,24,.3)}
+.sc.ft::before{content:'★ RECOMENDADO';position:absolute;top:.9rem;right:.9rem;font-family:var(--fm);font-size:.5rem;letter-spacing:.15em;color:var(--gold);background:rgba(245,197,24,.1);border:1px solid var(--gl);padding:.2rem .55rem;border-radius:100px}
+.sc-cat{font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,237,.4);margin-bottom:.6rem}
+.sc-name{font-family:var(--fb);font-weight:600;font-size:.95rem;color:var(--cream);line-height:1.3;flex:1;margin-bottom:.9rem}
+.sc-price{font-family:var(--fd);font-size:2rem;color:var(--gold);letter-spacing:.02em;line-height:1}.sc-price sup{font-size:.85rem;vertical-align:super}
+.sc-micro{font-family:var(--fs);font-style:italic;font-size:.8rem;color:rgba(250,246,237,.35);margin-top:.3rem}
+.sc-sep{width:100%;height:1px;background:var(--gl);margin:1rem 0}
+.sc-cta{font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,237,.4);transition:color .2s}
+.sc:hover .sc-cta{color:var(--gold)}
+.c2col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gl);border:1px solid var(--gl);border-radius:4px;overflow:hidden}
+.c2col-in{background:transparent;display:flex;flex-direction:column;gap:1px;background:var(--gl)}
+.c2col-in .sc{background:var(--card)}.c2col-in .sc:hover{background:var(--card2)}
+/* Bookkeeping */
+.bk-s{background:var(--cream)}
+.bk-s .sec-sub{color:rgba(10,10,10,.55)}.bk-s .label{color:rgba(10,10,10,.5);opacity:1}
+.bk-mix{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+.bk-bb{font-family:var(--fd);font-size:clamp(2.4rem,5vw,4.5rem);color:var(--black);letter-spacing:.02em;line-height:.95}
+.bk-sr{font-family:var(--fs);font-style:italic;font-size:clamp(1.6rem,3.5vw,3rem);color:var(--gold)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.plan{border:1px solid rgba(10,10,10,.12);border-radius:4px;padding:2.25rem 1.75rem;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.plan::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:rgba(10,10,10,.1);transition:background .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.1)}.plan:hover::before{background:var(--gold)}
+.plan.feat{background:var(--black);border-color:var(--gold);color:var(--cream);box-shadow:0 6px 32px rgba(0,0,0,.18)}
+.plan.feat::before{background:var(--gold)}.plan.feat:hover{box-shadow:0 20px 56px rgba(0,0,0,.25)}
+.plan-pop{position:absolute;top:1.1rem;right:1.1rem;font-family:var(--fm);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;background:var(--gold);color:var(--black);padding:.2rem .6rem;border-radius:2px;font-weight:600}
+.plan-tier{font-family:var(--fm);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(10,10,10,.4);margin-bottom:.5rem}.plan.feat .plan-tier{color:rgba(250,246,237,.45)}
+.plan-name{font-family:var(--fd);font-size:1.9rem;letter-spacing:.04em;color:var(--black);margin-bottom:.2rem}.plan.feat .plan-name{color:var(--cream)}
+.plan-mi{font-family:var(--fs);font-style:italic;font-size:.8rem;color:rgba(10,10,10,.4);margin-bottom:1.25rem}.plan.feat .plan-mi{color:rgba(250,246,237,.45)}
+.plan-pw{padding:1.1rem 0;border-top:1px solid rgba(10,10,10,.1);border-bottom:1px solid rgba(10,10,10,.1);margin-bottom:1.5rem}.plan.feat .plan-pw{border-color:rgba(245,197,24,.25)}
+.plan-price{font-family:var(--fd);font-size:3.2rem;color:var(--deep-gold);line-height:1}.plan.feat .plan-price{color:var(--gold)}
+.plan-price sup{font-size:1.3rem}.plan-price sub{font-family:var(--fm);font-size:.65rem;letter-spacing:.1em;color:rgba(10,10,10,.4);vertical-align:baseline}.plan.feat .plan-price sub{color:rgba(250,246,237,.4)}
+.plan-para{font-size:.8rem;color:rgba(10,10,10,.5);line-height:1.55;margin-bottom:1.1rem;font-style:italic;font-family:var(--fs)}.plan.feat .plan-para{color:rgba(250,246,237,.5)}
+.plan-fl{list-style:none;display:flex;flex-direction:column;gap:.6rem;flex:1;margin-bottom:1.75rem}
+.plan-fl li{display:flex;align-items:flex-start;gap:.6rem;font-size:.83rem;color:rgba(10,10,10,.7);line-height:1.35}.plan.feat .plan-fl li{color:rgba(250,246,237,.72)}
+.plan-fl li svg{width:13px;height:13px;flex-shrink:0;margin-top:2px;color:var(--gold)}
+.plan-btn{display:block;text-align:center;padding:.8rem;border-radius:2px;font-family:var(--fb);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid rgba(10,10,10,.2);color:var(--black);transition:all .2s}
+.plan-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.plan.feat .plan-btn{background:var(--gold);border-color:var(--gold);color:var(--black)}.plan.feat .plan-btn:hover{background:#ffd940}
+.bk-ban{margin-top:2rem;padding:1rem;border:1px solid rgba(10,10,10,.1);border-radius:4px;text-align:center;font-family:var(--fm);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.45)}.bk-ban span{color:var(--deep-gold)}
+/* Proceso */
+.proc-s{background:var(--black);padding:clamp(4rem,8vw,7rem) 0}
+.proc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:3rem}
+.proc-g::before{content:'';position:absolute;top:2.9rem;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,var(--gl) 20%,var(--gl) 80%,transparent);z-index:0}
+.ps{text-align:center;position:relative;z-index:1;padding:0 1rem}
+.ps-n{font-family:var(--fd);font-size:2.8rem;color:var(--gold);opacity:.25;line-height:1;margin-bottom:.5rem}
+.ps-ico{width:58px;height:58px;border:1px solid var(--gl);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;background:var(--black);color:var(--gold)}.ps-ico svg{width:22px;height:22px}
+.ps-lbl{font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,237,.5);line-height:1.5}
+/* Credenciales */
+.cred-s{background:var(--cream)}
+.cred-s .sec-title{color:var(--black)}.cred-s .sec-sub{color:rgba(10,10,10,.55)}.cred-s .label{color:rgba(10,10,10,.5);opacity:1}
+.cred-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem}
+.cc-card{border:1px solid rgba(10,10,10,.1);border-radius:4px;padding:2.25rem 1.5rem;text-align:center;background:#fff;transition:border-color .25s,box-shadow .25s}
+.cc-card:hover{border-color:rgba(245,197,24,.45);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.cc-ico{width:52px;height:52px;border:1px solid rgba(10,10,10,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;color:var(--gold)}.cc-ico svg{width:22px;height:22px}
+.cc-title{font-family:var(--fd);font-size:1.3rem;letter-spacing:.06em;color:var(--black);margin-bottom:.45rem}
+.cc-desc{font-size:.85rem;color:rgba(10,10,10,.55);line-height:1.6}
+.cc-badge{display:inline-flex;align-items:center;gap:.45rem;margin-top:.9rem;padding:.3rem .8rem;border:1px solid rgba(10,10,10,.12);border-radius:2px;font-family:var(--fm);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deep-gold);transition:border-color .2s}
+.cc-badge:hover{border-color:var(--deep-gold)}.cc-badge::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.trust-st{text-align:center;padding:1.75rem;border:1px solid rgba(10,10,10,.1);border-radius:4px;background:rgba(245,197,24,.03)}
+.trust-st p{font-family:var(--fs);font-style:italic;font-size:clamp(1rem,1.8vw,1.2rem);color:rgba(10,10,10,.55);letter-spacing:.01em}.trust-st span{color:var(--deep-gold)}
+/* Resultados */
+.res-s{background:var(--black)}
+.res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.rc{border:1px solid var(--gl);border-radius:4px;padding:2rem 1.75rem;background:var(--card);display:flex;flex-direction:column;gap:1.1rem;transition:border-color .25s}
+.rc:hover{border-color:rgba(245,197,24,.4)}
+.rc-tag{font-family:var(--fm);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:rgba(245,197,24,.08);border:1px solid var(--gl);padding:.2rem .7rem;border-radius:100px;align-self:flex-start}
+.rc-title{font-family:var(--fb);font-weight:600;font-size:.95rem;color:var(--cream);line-height:1.35}
+.rc-detail{font-family:var(--fs);font-style:italic;font-size:.82rem;color:rgba(250,246,237,.45);line-height:1.5}
+.rc-out{font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,237,.4);padding-top:.75rem;border-top:1px solid var(--gl)}.rc-out span{color:var(--gold)}
+/* FAQ */
+.faq-s{background:var(--black)}
+.faq-top{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.faq-mw{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.faq-bub{background:var(--black);border:1px solid rgba(245,197,24,.45);border-radius:12px;padding:.4rem .9rem;font-family:var(--fb);font-style:italic;font-size:.82rem;color:var(--cream);white-space:nowrap;margin-bottom:.65rem;position:relative}
+.faq-bub::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;background:var(--black);border-right:1px solid rgba(245,197,24,.45);border-bottom:1px solid rgba(245,197,24,.45)}
+.faq-mi{height:110px;width:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));mix-blend-mode:multiply}
+.faq-l{max-width:780px;width:100%;display:flex;flex-direction:column;gap:1px;background:var(--gl);border:1px solid var(--gl);border-radius:4px;overflow:hidden}
+details.fi{background:var(--card)}details.fi[open]{background:#0e0e00}
+details.fi summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.35rem 1.75rem;font-family:var(--fb);font-weight:500;font-size:.92rem;color:var(--cream);cursor:pointer;list-style:none;user-select:none;transition:color .2s}
+details.fi summary::-webkit-details-marker{display:none}
+details.fi summary::after{content:'+';font-family:var(--fd);font-size:1.4rem;color:var(--gold);flex-shrink:0;transition:transform .3s var(--ease)}
+details.fi[open] summary::after{transform:rotate(45deg)}
+details.fi summary:hover{color:var(--gold)}
+.fa{padding:.1rem 1.75rem 1.35rem;border-top:1px solid var(--gl);font-size:.88rem;color:rgba(250,246,237,.58);line-height:1.75}
+/* Contacto */
+.cont-s{background:var(--cream)}
+.cont-s .label{color:rgba(10,10,10,.5);opacity:1}
+.cont-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.cont-l .bigh{font-family:var(--fd);font-size:clamp(2.8rem,5vw,4.5rem);line-height:.93;color:var(--black);margin:1rem 0 1.25rem}
+.cont-l .bigh span{color:var(--gold);display:block}
+.cont-l p{font-size:.9rem;color:rgba(10,10,10,.6);line-height:1.7;margin-bottom:1.75rem}
+.wa-m{display:inline-flex;align-items:center;gap:.7rem;background:var(--gold);color:var(--black);font-family:var(--fb);font-weight:800;font-size:.92rem;letter-spacing:.05em;padding:.9rem 1.8rem;border-radius:2px;transition:background .2s,transform .2s,box-shadow .2s}
+.wa-m:hover{background:#ffd940;transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,197,24,.32)}.wa-m svg{width:20px;height:20px}
+.ci-lst{margin-top:1.75rem;display:flex;flex-direction:column;gap:.55rem}
+.ci{display:flex;align-items:center;gap:.6rem;font-family:var(--fm);font-size:.68rem;letter-spacing:.08em;color:rgba(10,10,10,.55);transition:color .2s}
+.ci::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+a.ci:hover{color:var(--deep-gold)}
+.cont-mx{display:flex;flex-direction:column;align-items:center;margin-top:2rem}
+.cont-bub{background:var(--cream);border:1px solid rgba(10,10,10,.2);border-radius:12px;padding:.4rem .9rem;font-family:var(--fb);font-style:italic;font-size:.82rem;color:var(--black);white-space:nowrap;margin-bottom:.65rem;position:relative}
+.cont-bub::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;background:var(--cream);border-right:1px solid rgba(10,10,10,.2);border-bottom:1px solid rgba(10,10,10,.2)}
+.cont-mxi{height:110px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.2));mix-blend-mode:multiply}
+.fcard{background:#fff;border:1px solid rgba(10,10,10,.1);border-radius:4px;padding:2.25rem}
+.ftitle{font-family:var(--fd);font-size:1.6rem;letter-spacing:.04em;color:var(--black);margin-bottom:.2rem}
+.fsub{font-size:.8rem;color:rgba(10,10,10,.45);margin-bottom:1.75rem}
+.fg{margin-bottom:1.1rem}
+.fl{display:block;font-family:var(--fm);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(10,10,10,.5);margin-bottom:.4rem}
+.finp{width:100%;background:rgba(255,255,255,.95);border:1.5px solid rgba(10,10,10,.15);border-radius:2px;padding:.7rem .9rem;color:var(--black);font-family:var(--fb);font-size:1rem;outline:none;-webkit-appearance:none;transition:border-color .2s,background .2s}
+.finp:focus{border-color:var(--gold);background:#fffdf5}.finp::placeholder{color:rgba(10,10,10,.28)}
+textarea.finp{resize:vertical;min-height:85px}
+select.finp{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230A0A0A' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.5rem}
+select.finp option{background:#fff;color:var(--black)}
+.finp.err{border-color:#e05555}
+.ferr{font-family:var(--fm);font-size:.58rem;letter-spacing:.08em;color:#e07070;margin-top:.3rem;display:none}.ferr.show{display:block}
+.fbtn{width:100%;margin-top:.4rem}
+.fpriv{font-family:var(--fm);font-size:.58rem;letter-spacing:.06em;color:rgba(10,10,10,.35);text-align:center;margin-top:.7rem;line-height:1.5}
+.fok{display:none;text-align:center;padding:2.5rem 1rem}.fok.show{display:block}
+.fok-ico{font-size:2.2rem;margin-bottom:.75rem}.fok-ti{font-family:var(--fd);font-size:1.7rem;letter-spacing:.04em;color:var(--deep-gold);margin-bottom:.5rem}
+.fok-su{font-size:.85rem;color:rgba(10,10,10,.55);line-height:1.6}
+/* Footer */
+footer{background:var(--black);border-top:1px solid var(--gl);padding:3rem 0 2rem;position:relative;overflow:hidden}
+.fwm{position:absolute;bottom:-8%;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:22vw;color:rgba(245,197,24,.03);line-height:1;pointer-events:none;user-select:none;white-space:nowrap}
+.fi-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;position:relative;z-index:1}
+.flogo{font-family:var(--fd);font-size:1.55rem;letter-spacing:.04em;color:var(--cream)}.flogo span{color:var(--gold)}
+.ftag{font-family:var(--fm);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,246,237,.35);margin-top:.2rem}
+.flinks{display:flex;flex-direction:column;align-items:flex-end;gap:.55rem}
+.flinks a{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,246,237,.4);display:flex;align-items:center;gap:.4rem;transition:color .2s}
+.flinks a:hover{color:var(--gold)}.flinks svg{width:12px;height:12px}
+.fbot{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(245,197,24,.06);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.flegal{font-family:var(--fm);font-size:.56rem;letter-spacing:.06em;color:rgba(250,246,237,.2);line-height:1.7}
+/* FAB */
+@keyframes pfab{0%{box-shadow:0 4px 24px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 4px 24px rgba(37,211,102,.5),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 4px 24px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,0)}}
+.fab{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;display:flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;font-family:var(--fb);font-weight:700;font-size:.78rem;letter-spacing:.05em;padding:.85rem 1.35rem;border-radius:100px;white-space:nowrap;animation:pfab 2.2s ease-out infinite;transition:transform .2s,background .2s}
+.fab:hover{transform:translateY(-3px) scale(1.04);background:#22c55e;animation:none;box-shadow:0 8px 32px rgba(37,211,102,.5)}.fab svg{width:19px;height:19px;flex-shrink:0}
+/* Responsive */
+@media(max-width:1024px){.plans{grid-template-columns:1fr;max-width:420px;margin:0 auto}.plan.feat{order:-1}.cr.c4{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .burger{display:flex}.nav-links,.nav-wa{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-bottom:3rem}.hero-r{display:none}
+  .hero-l{padding-top:2rem}.hero-ctas .btn{width:100%;justify-content:center}
+  .stats-g{grid-template-columns:1fr}.stat-c{border-right:none;border-bottom:1px solid var(--gl)}.stat-c:last-child{border-bottom:none}
+  .calc-res{grid-template-columns:1fr}
+  .mot-g{grid-template-columns:1fr}
+  .cr.c2,.cr.c3,.cr.c4{grid-template-columns:1fr}.c2col{grid-template-columns:1fr}
+  .proc-g{grid-template-columns:1fr 1fr}.proc-g::before{display:none}
+  .cred-g{grid-template-columns:1fr}.res-g{grid-template-columns:1fr}
+  .cont-g{grid-template-columns:1fr}
+  .faq-top{flex-direction:column;align-items:flex-start}.faq-mw{flex-direction:row;align-items:flex-end;gap:1rem}.faq-bub::after{display:none}
+  .fi-row{grid-template-columns:1fr;text-align:center}.flinks{align-items:center}.fbot{flex-direction:column;gap:.5rem;text-align:center}
+  .fab .fab-txt{display:none}.fab{padding:1rem;border-radius:50%;bottom:1.25rem;right:1.25rem}
+}
+@media(max-width:480px){.proc-g{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.max-img,.faq-mi,.cont-mxi,.fab,.udot{animation:none!important}.rv,.rv-l,.rv-r{opacity:1!important;transform:none!important;transition:none!important}.word{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-<!-- ═══ NAV ═══ -->
+<!-- NAV -->
 <nav id="nav">
-  <div class="wrap nav-inner">
-    <a href="#inicio" class="nav-logo">MaxTax<span>360°</span></a>
-
+  <div class="wrap nav-in">
+    <a href="#inicio" class="nav-logo">Max<span class="t">Tax</span>360°</a>
     <nav class="nav-links" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
       <a href="#bookkeeping">Bookkeeping</a>
       <a href="#faq">FAQ</a>
       <a href="#contacto">Contacto</a>
     </nav>
-
     <a href="https://wa.me/14707200373" target="_blank" rel="noopener" class="nav-wa">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>
       WhatsApp
     </a>
-
-    <!-- Hamburger — mobile only -->
-    <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
-
-<!-- Mobile nav overlay -->
-<div class="mobile-nav" id="mobileNav" aria-hidden="true" role="dialog" aria-label="Menú de navegación">
-  <a href="#servicios"   class="mobile-nav-link">Servicios</a>
-  <a href="#bookkeeping" class="mobile-nav-link">Bookkeeping</a>
-  <a href="#faq"         class="mobile-nav-link">FAQ</a>
-  <a href="#contacto"    class="mobile-nav-link">Contacto</a>
-  <a href="https://wa.me/14707200373?text=Hola%2C%20quiero%20información%20sobre%20sus%20servicios" target="_blank" rel="noopener" class="mobile-nav-wa">
+<div class="mob-nav" id="mobNav" aria-hidden="true">
+  <a href="#servicios" class="mob-link">Servicios</a>
+  <a href="#bookkeeping" class="mob-link">Bookkeeping</a>
+  <a href="#faq" class="mob-link">FAQ</a>
+  <a href="#contacto" class="mob-link">Contacto</a>
+  <a href="https://wa.me/14707200373?text=Hola%20MaxTax360%C2%B0%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="mob-wa">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>
     Hablar por WhatsApp
   </a>
 </div>
 
-<!-- ═══ TICKER ═══ -->
-<div class="ticker-outer" style="margin-top:var(--nav-h)" aria-hidden="true">
+<!-- TICKER -->
+<div class="ticker" style="margin-top:var(--nav)" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-item">Tax Preparer IRS<span class="sep">✦</span></span>
-    <span class="ticker-item">Bookkeeper Certificado<span class="sep">✦</span></span>
-    <span class="ticker-item">LLC &amp; EIN<span class="sep">✦</span></span>
-    <span class="ticker-item">ITIN Application<span class="sep">✦</span></span>
-    <span class="ticker-item">Annual Report Florida<span class="sep">✦</span></span>
-    <span class="ticker-item">Taxes Individuales<span class="sep">✦</span></span>
-    <span class="ticker-item">Taxes Negocios<span class="sep">✦</span></span>
-    <span class="ticker-item">Enrolled Agent Certificado<span class="sep">✦</span></span>
-    <span class="ticker-item">Tax Preparer IRS<span class="sep">✦</span></span>
-    <span class="ticker-item">Bookkeeper Certificado<span class="sep">✦</span></span>
-    <span class="ticker-item">LLC &amp; EIN<span class="sep">✦</span></span>
-    <span class="ticker-item">ITIN Application<span class="sep">✦</span></span>
-    <span class="ticker-item">Annual Report Florida<span class="sep">✦</span></span>
-    <span class="ticker-item">Taxes Individuales<span class="sep">✦</span></span>
-    <span class="ticker-item">Taxes Negocios<span class="sep">✦</span></span>
-    <span class="ticker-item">Enrolled Agent Certificado<span class="sep">✦</span></span>
+    <span class="ti">ANNUAL REPORT FLORIDA<span class="ts">✦</span></span><span class="ti">TAXES INDIVIDUALES<span class="ts">✦</span></span><span class="ti">TAXES NEGOCIOS<span class="ts">✦</span></span><span class="ti">ENROLLED AGENT CERTIFICADO<span class="ts">✦</span></span><span class="ti">TAX PREPARER IRS<span class="ts">✦</span></span><span class="ti">BOOKKEEPER CERTIFICADO<span class="ts">✦</span></span><span class="ti">LLC FORMATION<span class="ts">✦</span></span><span class="ti">ITIN APPLICATION<span class="ts">✦</span></span><span class="ti">OPERATING AGREEMENT<span class="ts">✦</span></span><span class="ti">EIN APPLICATION<span class="ts">✦</span></span><span class="ti">ANNUAL REPORT FLORIDA<span class="ts">✦</span></span><span class="ti">TAXES INDIVIDUALES<span class="ts">✦</span></span><span class="ti">TAXES NEGOCIOS<span class="ts">✦</span></span><span class="ti">ENROLLED AGENT CERTIFICADO<span class="ts">✦</span></span><span class="ti">TAX PREPARER IRS<span class="ts">✦</span></span><span class="ti">BOOKKEEPER CERTIFICADO<span class="ts">✦</span></span><span class="ti">LLC FORMATION<span class="ts">✦</span></span><span class="ti">ITIN APPLICATION<span class="ts">✦</span></span><span class="ti">OPERATING AGREEMENT<span class="ts">✦</span></span><span class="ti">EIN APPLICATION<span class="ts">✦</span></span>
   </div>
 </div>
 
-<!-- ═══ HERO — black, dot texture, MAX right ═══ -->
-<section class="hero-section" id="inicio">
-  <div class="hero-parallax-bg" aria-hidden="true"></div>
-  <div class="wrap" style="flex:1; display:flex; flex-direction:column; position:relative; z-index:1;">
-    <div class="hero-grid">
-
-      <!-- Left — copy leads on all screen sizes -->
-      <div class="hero-content">
-        <div class="hero-eyebrow r">
-          <span class="label">Tax &amp; Business Services</span>
-        </div>
-
-        <h1 class="hero-h1 r d1">
-          Tus taxes<br>y tu negocio,
-          <em>en las mejores<br>manos.</em>
-        </h1>
-
-        <p class="hero-lead r d2">
-          Ayudamos a emprendedores latinos en USA a abrir su LLC, obtener su ITIN/EIN y presentar sus taxes con el IRS — con precios claros y soporte en español.
-        </p>
-
-        <div class="hero-ctas r d3">
-          <a href="https://wa.me/14707200373?text=Hola%2C%20quiero%20información%20sobre%20sus%20servicios" target="_blank" rel="noopener" class="btn btn-gold">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>
-            Hablar Ahora
-          </a>
-          <a href="#servicios" class="btn btn-outline">Ver Precios →</a>
-        </div>
-
-        <!-- Urgency signal -->
-        <p class="hero-urgency r d4">Respondemos en menos de 2 horas hábiles</p>
-
-        <div class="hero-trust r d4">
-          Tax Preparer IRS &nbsp;·&nbsp; Enrolled Agent &nbsp;·&nbsp; Soporte en Español
-        </div>
-      </div>
-
-      <!-- Right — MAX mascot, height-constrained, float animation -->
-      <div class="hero-mascot">
-        <div class="mascot-wrap">
-          <div class="mascot-glow"></div>
-          <div class="mascot-ring" aria-hidden="true"></div>
-          <div class="mascot-img-wrap">
-            <img
-              src="assets/images/max.png"
-              alt="MAX — Mascota de MaxTax360°"
-              class="mascot-img"
-              loading="eager"
-              width="440"
-              height="520"
-            >
-          </div>
-          <div class="chip chip-1 r d2" aria-hidden="true">
-            <div class="c-val">20+</div>
-            <div class="c-lbl">LLCs formadas</div>
-          </div>
-          <div class="chip chip-2 r d3" aria-hidden="true">
-            <div class="c-val">IRS</div>
-            <div class="c-lbl">Tax Preparer Reg.</div>
-          </div>
-        </div>
-      </div>
-
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-l" style="padding-left:var(--px);padding-right:1rem">
+    <div class="hero-eyebrow rv"><span class="label">Tax &amp; Business Services</span></div>
+    <h1 class="hero-h1" id="heroH1">
+      <span class="h1-bebas"><span class="word">TUS</span> <span class="word">TAXES</span><br><span class="word">Y</span> <span class="word">TU</span> <span class="word">NEGOCIO,</span></span>
+      <span class="h1-serif"><span class="word">en</span> <span class="word">las</span> <span class="word">mejores</span> <span class="word">manos.</span></span>
+    </h1>
+    <p class="hero-lead rv d2">Ayudamos a emprendedores latinos en USA a abrir su LLC, obtener su ITIN/EIN y presentar sus taxes con el IRS — con precios claros y soporte en español.</p>
+    <div class="hero-badges rv d2"><span class="badge">Tax Preparer IRS</span><span class="badge">Enrolled Agent</span><span class="badge">En Español</span></div>
+    <div class="hero-ctas rv d3">
+      <a href="https://wa.me/14707200373?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="btn btn-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>Hablar Ahora</a>
+      <a href="#servicios" class="btn btn-outline">Ver Precios →</a>
     </div>
-
-    <!-- Stats strip -->
-    <div class="stats-strip">
-      <div class="stat-item r d1">
-        <div class="s-num">20+</div>
-        <div class="s-lbl">LLCs Formadas</div>
-      </div>
-      <div class="stat-item r d2">
-        <div class="s-num">25+</div>
-        <div class="s-lbl">Clientes Atendidos</div>
-      </div>
-      <div class="stat-item r d3">
-        <div class="s-num">2</div>
-        <div class="s-lbl">Años de Experiencia</div>
-      </div>
+    <div class="urgency rv d4"><span class="udot"></span>Respondemos en menos de 2 horas hábiles</div>
+  </div>
+  <div class="hero-r">
+    <div class="hgrid" aria-hidden="true"></div>
+    <div class="hglow" aria-hidden="true"></div>
+    <div class="hwm" aria-hidden="true">360°</div>
+    <div class="max-w rv d2">
+      <div class="mbub">Te explico.</div>
+      <img src="assets/images/max.png" alt="MAX — Mascota de MaxTax360°" class="max-img" loading="eager" width="300" height="380">
     </div>
   </div>
 </section>
 
-<!-- ═══ DOS MOTORES — cream ═══ -->
-<section class="section section-top bg-cream" id="motores">
+<!-- STATS -->
+<div class="stats" id="stats">
+  <div class="wrap"><div class="stats-g">
+    <div class="stat-c rv d1"><div class="snum">100%</div><div class="slbl">En Español</div></div>
+    <div class="stat-c rv d2"><div class="snum">IRS</div><div class="slbl">Tax Preparer Reg.</div></div>
+    <div class="stat-c rv d3"><div class="snum">EA</div><div class="slbl">Enrolled Agent Aliado</div></div>
+  </div></div>
+</div>
+
+<!-- CALCULADORA -->
+<section class="calc-s" id="calculadora">
+  <div class="calc-in">
+    <div class="rv"><div class="label" style="margin-bottom:.5rem">Herramienta gratuita</div>
+      <h2 class="calc-title">¿CUÁNTO PUEDES<br>AHORRAR?</h2>
+      <p class="calc-sub">Descúbrelo en 10 segundos.</p>
+    </div>
+    <div class="sl-wrap rv d1">
+      <span class="sl-lbl">Ingresos anuales de tu negocio</span>
+      <span class="sl-val" id="slVal">$50,000</span>
+      <input type="range" class="gr" id="incSlider" min="10000" max="500000" step="5000" value="50000" style="--pct:8.16%" aria-label="Ingresos anuales">
+      <div style="display:flex;justify-content:space-between;margin-top:.4rem"><span style="font-family:var(--fm);font-size:.56rem;letter-spacing:.1em;color:rgba(250,246,237,.3)">$10,000</span><span style="font-family:var(--fm);font-size:.56rem;letter-spacing:.1em;color:rgba(250,246,237,.3)">$500,000</span></div>
+    </div>
+    <div class="calc-res rv d2">
+      <div class="cc"><div class="cc-lbl">Sin optimizar</div><div class="cc-num" id="cCur">$12,500</div></div>
+      <div class="cc opt"><div class="cc-lbl">Optimizado con MaxTax360°</div><div class="cc-num" id="cOpt">$10,500</div></div>
+      <div class="cc sav"><div class="cc-lbl">Ahorro potencial</div><div class="cc-num" id="cSav">$2,000</div></div>
+    </div>
+    <div class="rv d3">
+      <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20hablar%20sobre%20c%C3%B3mo%20optimizar%20mis%20taxes." target="_blank" rel="noopener" class="btn btn-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>Habla con nosotros sobre tu caso</a>
+      <p class="calc-note">Estimado ilustrativo. El resultado varía según cada situación fiscal. No constituye asesoría legal ni garantía de resultados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOS MOTORES -->
+<section class="section mot-s" id="motores">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label r">Cómo trabajamos</div>
-      <h2 class="sec-title r d1">¿Necesitas algo<br><span class="gold">puntual</span> o soporte<br><span class="gold">mensual</span>?</h2>
-      <p class="sec-sub r d2">Servicios específicos cuando los necesitas, o bookkeeping continuo para que tu negocio crezca sin preocupaciones.</p>
+      <div class="label rv">Cómo trabajamos</div>
+      <h2 class="sec-title rv d1" style="color:var(--black)">¿NECESITAS ALGO PUNTUAL<br>O SOPORTE CONTINUO?</h2>
+      <p class="sec-sub rv d2" style="color:rgba(10,10,10,.55)">Servicios específicos cuando los necesitas, o bookkeeping continuo para que tu negocio crezca sin preocupaciones.</p>
     </div>
-
-    <div class="motores-grid">
-      <div class="motor-card r-l">
-        <div class="motor-num">Opción 01</div>
-        <div class="motor-icon">⚡</div>
-        <div class="motor-name">Servicios <span>Puntuales</span></div>
-        <p class="motor-desc">Paga solo lo que necesitas, cuando lo necesitas. Sin contratos ni mensualidades. Ideal para quienes están empezando o necesitan un servicio específico.</p>
-        <ul class="motor-list">
-          <li>LLC + EIN desde $350</li>
-          <li>ITIN Application (USA y exterior)</li>
-          <li>Taxes individuales y de negocios</li>
-          <li>Annual Report Florida</li>
-          <li>Consultoría desde $57</li>
+    <div class="mot-g">
+      <div class="mot rv-l">
+        <div class="mot-badge">Opción 01</div>
+        <div class="mot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div>
+        <div class="mot-title">SERVICIOS <span>PUNTUALES</span></div>
+        <p class="mot-desc">Paga solo lo que necesitas, cuando lo necesitas. Sin contratos ni mensualidades. Ideal para quienes están empezando o necesitan un servicio específico.</p>
+        <ul class="mot-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>LLC + EIN desde $350</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>ITIN Application (USA y exterior)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Taxes individuales y de negocios</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Annual Report Florida</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Consultoría desde $57</li>
         </ul>
+        <a href="#servicios" class="mot-cta">Ver todos los servicios <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
-
-      <div class="motor-card warm r-r">
-        <div class="motor-num">Opción 02</div>
-        <div class="motor-icon" style="border-color:rgba(245,197,24,.5); color:var(--gold);">📊</div>
-        <div class="motor-name">Bookkeeping <span>Mensual</span></div>
-        <p class="motor-desc">Tu contador en el bolsillo, todos los meses. Llevamos tus libros, organizamos tus finanzas y te mantenemos listo para el IRS — sin sorpresas.</p>
-        <ul class="motor-list">
-          <li>Conciliación bancaria mensual</li>
-          <li>Reportes financieros P&amp;L</li>
-          <li>Categorización de gastos</li>
-          <li>Soporte prioritario WhatsApp</li>
-          <li>Preparación para taxes anuales</li>
+      <div class="mot warm rv-r">
+        <div class="mot-badge">Opción 02</div>
+        <div class="mot-icon" style="border-color:rgba(245,197,24,.3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg></div>
+        <div class="mot-title">BOOKKEEPING <span>MENSUAL</span></div>
+        <p class="mot-desc">Tu equipo de bookkeeping en el bolsillo, todos los meses. Llevamos tus libros, organizamos tus finanzas y te mantenemos listo para el IRS — sin sorpresas.</p>
+        <ul class="mot-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Conciliación bancaria mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Reportes financieros P&amp;L</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Categorización de gastos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Soporte prioritario WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Preparación para taxes anuales</li>
         </ul>
+        <a href="#bookkeeping" class="mot-cta">Ver planes de bookkeeping <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ SERVICIOS PUNTUALES — black, full cards clickable ═══ -->
-<section class="section section-top" id="servicios">
+<!-- SERVICIOS PUNTUALES -->
+<section class="section sv-s" id="servicios">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label r">Opción 01</div>
-      <h2 class="sec-title r d1">Servicios <span class="gold">Puntuales</span></h2>
-      <p class="sec-sub r d2">Precios claros, sin sorpresas. Cada servicio incluye atención personalizada en español.</p>
+      <div class="label rv">Opción 01</div>
+      <div class="sv-mix rv d1"><span class="sv-bb">SERVICIOS</span><span class="sv-sr">Puntuales</span></div>
+      <p class="sec-sub rv d2">Precios claros, sin sorpresas. Cada servicio incluye atención personalizada en español.</p>
     </div>
-
-    <div class="sv-grid">
-
-      <a href="https://wa.me/14707200373?text=Quiero%20información%20sobre%20LLC%20%2B%20EIN%20%28%24350%29" target="_blank" rel="noopener" class="sv-card r d1">
-        <div class="sv-cat">Formación Empresarial</div>
-        <div class="sv-name">LLC + EIN</div>
-        <div class="sv-price"><sup>$</sup>350</div>
-        <div class="sv-micro">Todo incluido. Sin sorpresas.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Quiero%20información%20sobre%20LLC%20%2B%20EIN%20%2B%20Operating%20Agreement%20%28%24497%29" target="_blank" rel="noopener" class="sv-card r d2">
-        <div class="sv-cat">Formación Empresarial</div>
-        <div class="sv-name">LLC + EIN + Operating Agreement</div>
-        <div class="sv-price"><sup>$</sup>497</div>
-        <div class="sv-micro">Protección legal completa.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20un%20Operating%20Agreement%20%28%24197%29" target="_blank" rel="noopener" class="sv-card r d3">
-        <div class="sv-cat">Documentos Legales</div>
-        <div class="sv-name">Operating Agreement</div>
-        <div class="sv-price"><sup>$</sup>197</div>
-        <div class="sv-micro">Redactado por especialistas.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20aplicar%20al%20ITIN%20desde%20USA%20%28%24200%29" target="_blank" rel="noopener" class="sv-card r d1">
-        <div class="sv-cat">Identificación Fiscal</div>
-        <div class="sv-name">ITIN Application — dentro de USA</div>
-        <div class="sv-price"><sup>$</sup>200</div>
-        <div class="sv-micro">Con Enrolled Agent certificado.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20aplicar%20al%20ITIN%20desde%20fuera%20de%20USA%20%28%24300%29" target="_blank" rel="noopener" class="sv-card r d2">
-        <div class="sv-cat">Identificación Fiscal</div>
-        <div class="sv-name">ITIN Application — fuera de USA</div>
-        <div class="sv-price"><sup>$</sup>300</div>
-        <div class="sv-micro">Sin necesidad de viajar.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20el%20Annual%20Report%20de%20Florida%20%28%24200%29" target="_blank" rel="noopener" class="sv-card r d3">
-        <div class="sv-cat">Cumplimiento Anual</div>
-        <div class="sv-name">Annual Report Florida</div>
-        <div class="sv-price"><sup>$</sup>200</div>
-        <div class="sv-micro">Evita multas del Estado.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20solo%20el%20EIN%20%28%2497%29" target="_blank" rel="noopener" class="sv-card r d1">
-        <div class="sv-cat">Identificación Fiscal</div>
-        <div class="sv-name">EIN Solo</div>
-        <div class="sv-price"><sup>$</sup>97</div>
-        <div class="sv-micro">Rápido. Sin complicaciones.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Quiero%20agendar%20una%20consultoría%20de%201%20hora%20%28%2497%29" target="_blank" rel="noopener" class="sv-card r d2">
-        <div class="sv-cat">Asesoría Personalizada</div>
-        <div class="sv-name">Consultoría — 1 hora</div>
-        <div class="sv-price"><sup>$</sup>97</div>
-        <div class="sv-micro">Resuelve tus dudas hoy.</div>
-        <span class="sv-link">Agendar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Quiero%20agendar%20una%20consultoría%20de%2030%20minutos%20%28%2457%29" target="_blank" rel="noopener" class="sv-card r d3">
-        <div class="sv-cat">Asesoría Personalizada</div>
-        <div class="sv-name">Consultoría — 30 minutos</div>
-        <div class="sv-price"><sup>$</sup>57</div>
-        <div class="sv-micro">Una sesión que cambia todo.</div>
-        <span class="sv-link">Agendar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20ayuda%20con%20mis%20taxes%20individuales" target="_blank" rel="noopener" class="sv-card r d1">
-        <div class="sv-cat">Taxes</div>
-        <div class="sv-name">Taxes Individuales</div>
-        <div class="sv-price"><sup>$</sup>150–350</div>
-        <div class="sv-micro">Sin errores. Sin sorpresas.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
-      <a href="https://wa.me/14707200373?text=Necesito%20ayuda%20con%20los%20taxes%20de%20mi%20negocio" target="_blank" rel="noopener" class="sv-card r d2">
-        <div class="sv-cat">Taxes</div>
-        <div class="sv-name">Taxes Negocios</div>
-        <div class="sv-price"><sup>$</sup>300–600</div>
-        <div class="sv-micro">Tu negocio en orden con el IRS.</div>
-        <span class="sv-link">Consultar por WhatsApp →</span>
-      </a>
-
+    <!-- CAT 01 -->
+    <div class="cat-b rv">
+      <div class="cat-h"><span class="cat-n">01</span><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg></span><span class="cat-lbl">Formación Empresarial</span></div>
+      <p class="cat-p">¿Quieres operar legalmente y proteger tu patrimonio?</p>
+      <div class="cr c2">
+        <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20Formaci%C3%B3n%20LLC%20%2B%20EIN%20%28%24350%29.%20%C2%BFPueden%20darme%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Formación Empresarial</div><div class="sc-name">LLC + EIN</div><div class="sc-price"><sup>$</sup>350</div><div class="sc-micro">Todo incluido. Sin sorpresas.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+        <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20el%20combo%20LLC%20%2B%20EIN%20%2B%20Operating%20Agreement%20%28%24497%29.%20%C2%BFPueden%20ayudarme%3F" target="_blank" rel="noopener" class="sc ft"><div class="sc-cat">Formación Empresarial</div><div class="sc-name">LLC + EIN + Operating Agreement</div><div class="sc-price"><sup>$</sup>497</div><div class="sc-micro">Protección legal completa.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+      </div>
+    </div>
+    <!-- CAT 02 -->
+    <div class="cat-b rv d1">
+      <div class="cat-h"><span class="cat-n">02</span><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span><span class="cat-lbl">Documentos Legales</span></div>
+      <p class="cat-p">¿Tienes LLC sin Operating Agreement?</p>
+      <div class="cr cmp">
+        <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20un%20Operating%20Agreement%20para%20mi%20LLC%20%28%24197%29.%20%C2%BFC%C3%B3mo%20funciona%20el%20proceso%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Documentos Legales</div><div class="sc-name">Operating Agreement</div><div class="sc-price"><sup>$</sup>197</div><div class="sc-cta" style="margin-left:auto">Consultar por WhatsApp →</div></a>
+      </div>
+    </div>
+    <!-- CAT 03 -->
+    <div class="cat-b rv d1">
+      <div class="cat-h"><span class="cat-n">03</span><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"/></svg></span><span class="cat-lbl">Identificación Fiscal</span></div>
+      <p class="cat-p">¿Necesitas número fiscal sin SSN?</p>
+      <div class="cr c3">
+        <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20aplicar%20para%20mi%20ITIN.%20Vivo%20en%20USA%20%28%24200%29.%20%C2%BFQu%C3%A9%20necesito%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Identificación Fiscal</div><div class="sc-name">ITIN Application — dentro de USA</div><div class="sc-price"><sup>$</sup>200</div><div class="sc-micro">Con Enrolled Agent certificado.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+        <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20aplicar%20para%20mi%20ITIN.%20Vivo%20fuera%20de%20USA%20%28%24300%29.%20%C2%BFC%C3%B3mo%20es%20el%20proceso%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Identificación Fiscal</div><div class="sc-name">ITIN Application — fuera de USA</div><div class="sc-price"><sup>$</sup>300</div><div class="sc-micro">Sin necesidad de viajar.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+        <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20obtener%20mi%20EIN%20%28%2497%29.%20%C2%BFQu%C3%A9%20informaci%C3%B3n%20necesitan%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Identificación Fiscal</div><div class="sc-name">EIN Solo</div><div class="sc-price"><sup>$</sup>97</div><div class="sc-micro">Rápido. Sin complicaciones.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+      </div>
+    </div>
+    <!-- CAT 04 -->
+    <div class="cat-b rv d2">
+      <div class="cat-h"><span class="cat-n">04</span><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z"/></svg></span><span class="cat-lbl">Cumplimiento Anual</span></div>
+      <p class="cat-p">¿Tu LLC en Florida debe presentar reporte anual?</p>
+      <div class="cr cmp">
+        <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20presentar%20el%20Annual%20Report%20de%20mi%20LLC%20en%20Florida%20%28%24200%29.%20%C2%BFMe%20pueden%20ayudar%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Cumplimiento Anual</div><div class="sc-name">Annual Report Florida</div><div class="sc-price"><sup>$</sup>200</div><div class="sc-cta" style="margin-left:auto">Consultar por WhatsApp →</div></a>
+      </div>
+    </div>
+    <!-- CAT 05 -->
+    <div class="cat-b rv d2">
+      <div class="cat-h"><span class="cat-n">05</span><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></span><span class="cat-lbl">Asesoría &amp; Taxes</span></div>
+      <p class="cat-p">¿Tienes dudas sobre tu negocio o necesitas presentar tus impuestos?</p>
+      <div class="c2col">
+        <div class="c2col-in">
+          <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20agendar%20una%20consultor%C3%ADa%20de%201%20hora%20%28%2497%29.%20%C2%BFCu%C3%A1ndo%20tienen%20disponibilidad%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Asesoría Personalizada</div><div class="sc-name">Consultoría — 1 hora</div><div class="sc-price"><sup>$</sup>97</div><div class="sc-micro">Resuelve tus dudas hoy.</div><div class="sc-sep"></div><div class="sc-cta">Agendar por WhatsApp →</div></a>
+          <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20una%20consultor%C3%ADa%20de%2030%20minutos%20%28%2457%29.%20%C2%BFCu%C3%A1ndo%20tienen%20disponibilidad%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Asesoría Personalizada</div><div class="sc-name">Consultoría — 30 minutos</div><div class="sc-price"><sup>$</sup>57</div><div class="sc-micro">Una sesión que cambia todo.</div><div class="sc-sep"></div><div class="sc-cta">Agendar por WhatsApp →</div></a>
+        </div>
+        <div class="c2col-in">
+          <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20preparar%20mis%20taxes%20individuales.%20%C2%BFCu%C3%A1nto%20me%20costar%C3%ADa%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Taxes</div><div class="sc-name">Taxes Individuales</div><div class="sc-price"><sup>$</sup>150 – $350</div><div class="sc-micro">Sin errores. Sin sorpresas.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+          <a href="https://wa.me/14707200373?text=Hola%2C%20necesito%20preparar%20los%20taxes%20de%20mi%20negocio.%20%C2%BFCu%C3%A1nto%20me%20costar%C3%ADa%3F" target="_blank" rel="noopener" class="sc"><div class="sc-cat">Taxes</div><div class="sc-name">Taxes Negocios</div><div class="sc-price"><sup>$</sup>300 – $600</div><div class="sc-micro">Tu negocio en orden con el IRS.</div><div class="sc-sep"></div><div class="sc-cta">Consultar por WhatsApp →</div></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ BOOKKEEPING — cream, featured = inverted black card ═══ -->
-<section class="section section-top bg-cream" id="bookkeeping">
+<!-- BOOKKEEPING -->
+<section class="section bk-s" id="bookkeeping">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label r">Opción 02</div>
-      <h2 class="sec-title r d1">Bookkeeping <span class="gold">Mensual</span></h2>
-      <p class="sec-sub r d2">Tu contabilidad en piloto automático. Sin sorpresas al final del año.</p>
+      <div class="label rv">Opción 02</div>
+      <div class="bk-mix rv d1"><span class="bk-bb">BOOKKEEPING</span><span class="bk-sr">Mensual</span></div>
+      <p class="sec-sub rv d2" style="color:rgba(10,10,10,.55)">Tu contabilidad en piloto automático. Sin sorpresas al final del año.</p>
     </div>
-
-    <div class="plans-grid">
-
-      <div class="plan-card r-l">
+    <div class="plans">
+      <!-- Starter -->
+      <div class="plan rv-l">
         <div class="plan-tier">Plan 01</div>
-        <div class="plan-name">Starter</div>
-        <div class="plan-micro">Ideal para negocios en inicio.</div>
-        <div class="plan-price-block">
-          <div class="plan-price"><sup>$</sup>147<sub> /mes</sub></div>
-        </div>
-        <ul class="plan-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Hasta 50 transacciones/mes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Conciliación bancaria mensual</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Reporte P&amp;L mensual</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Soporte por email</li>
+        <div class="plan-name">STARTER</div>
+        <div class="plan-mi">Para autoempleados, gig workers y freelancers.</div>
+        <div class="plan-pw"><div class="plan-price"><sup>$</sup>147<sub> /mes</sub></div></div>
+        <ul class="plan-fl">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Organización mensual (hasta 60 transacciones)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Reporte P&amp;L mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Recordatorio de pagos trimestrales IRS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>15% descuento en taxes anuales</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Soporte WhatsApp (24-48h)</li>
         </ul>
-        <a href="https://wa.me/14707200373?text=Quiero%20el%20plan%20Starter%20de%20Bookkeeping%20%28%24147%2Fmes%29" target="_blank" rel="noopener" class="btn-plan">Empezar Ahora</a>
+        <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20el%20plan%20Bookkeeping%20Starter%20%28%24147%2Fmes%29.%20%C2%BFC%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener" class="plan-btn">Empezar Ahora</a>
       </div>
-
-      <div class="plan-card featured r">
-        <div class="plan-badge">Más Popular</div>
+      <!-- Business FEATURED -->
+      <div class="plan feat rv">
+        <div class="plan-pop">Más Popular</div>
         <div class="plan-tier">Plan 02</div>
-        <div class="plan-name">Business</div>
-        <div class="plan-micro">El más elegido.</div>
-        <div class="plan-price-block">
-          <div class="plan-price"><sup>$</sup>297<sub> /mes</sub></div>
-        </div>
-        <ul class="plan-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Hasta 150 transacciones/mes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Conciliación bancaria mensual</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Reporte P&amp;L + Balance Sheet</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Categorización de gastos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Soporte prioritario WhatsApp</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Taxes empresa incluidos desde mes 7</li>
+        <div class="plan-name">BUSINESS</div>
+        <div class="plan-mi">El más elegido.</div>
+        <div class="plan-pw"><div class="plan-price"><sup>$</sup>297<sub> /mes</sub></div></div>
+        <ul class="plan-fl">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Hasta 150 transacciones/mes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Conciliación bancaria mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Reporte P&amp;L + Balance Sheet mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Categorización de gastos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Cálculo de impuestos trimestrales</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Soporte prioritario WhatsApp (24h)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>1 consulta mensual por Zoom (45 min)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Taxes empresa: 50% off mes 1–6</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Taxes empresa INCLUIDOS desde mes 7+</li>
         </ul>
-        <a href="https://wa.me/14707200373?text=Quiero%20el%20plan%20Business%20de%20Bookkeeping%20%28%24297%2Fmes%29" target="_blank" rel="noopener" class="btn-plan">Empezar Ahora</a>
+        <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20el%20plan%20Bookkeeping%20Business%20%28%24297%2Fmes%29.%20%C2%BFPueden%20contarme%20m%C3%A1s%3F" target="_blank" rel="noopener" class="plan-btn">Empezar Ahora</a>
       </div>
-
-      <div class="plan-card r-r">
+      <!-- Premium -->
+      <div class="plan rv-r">
         <div class="plan-tier">Plan 03</div>
-        <div class="plan-name">Premium</div>
-        <div class="plan-micro">Todo en uno, sin límites.</div>
-        <div class="plan-price-block">
-          <div class="plan-price"><sup>$</sup>497<sub> /mes</sub></div>
-        </div>
-        <ul class="plan-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Transacciones ilimitadas</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Todos los reportes financieros</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Taxes empresa incluidos desde mes 7</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>10% off en taxes individuales</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Consultoría mensual 30 min</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Soporte VIP 7 días / semana</li>
+        <div class="plan-name">PREMIUM</div>
+        <div class="plan-mi">Para negocios con mayor volumen o complejidad.</div>
+        <div class="plan-pw"><div class="plan-price"><sup>$</sup>497<sub> /mes</sub></div></div>
+        <ul class="plan-fl">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Transacciones ilimitadas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Todos los reportes financieros</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Cuentas por cobrar y pagar (AR/AP)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Impuestos trimestrales gestionados</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Annual Report Florida incluido</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Taxes empresa incluidos desde mes 7</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Taxes individuales con 10% off</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Soporte VIP 7 días/semana (&lt;12h)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>2 consultas mensuales por Zoom</li>
         </ul>
-        <a href="https://wa.me/14707200373?text=Quiero%20el%20plan%20Premium%20de%20Bookkeeping%20%28%24497%2Fmes%29" target="_blank" rel="noopener" class="btn-plan">Empezar Ahora</a>
+        <a href="https://wa.me/14707200373?text=Hola%2C%20me%20interesa%20el%20plan%20Bookkeeping%20Premium%20%28%24497%2Fmes%29.%20%C2%BFQu%C3%A9%20incluye%20exactamente%3F" target="_blank" rel="noopener" class="plan-btn">Empezar Ahora</a>
       </div>
-
     </div>
+    <div class="bk-ban rv d3">Sin contratos a largo plazo &nbsp;<span>·</span>&nbsp; Mes a mes &nbsp;<span>·</span>&nbsp; Cancela cuando quieras</div>
   </div>
 </section>
 
-<!-- ═══ CONFIANZA — black, trust statement (no fake testimonials) ═══ -->
-<section class="section section-top" id="confianza">
+<!-- PROCESO -->
+<section class="proc-s" id="proceso">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label r">Por qué elegirnos</div>
-      <h2 class="sec-title r d1">Credenciales <span class="gold">reales</span>,<br>resultados reales.</h2>
-      <p class="sec-sub r d2">No somos notarios, no somos improvisados. Somos Tax Preparers registrados ante el IRS respaldados por Enrolled Agents certificados.</p>
+      <div class="label rv">Sin complicaciones</div>
+      <h2 class="sec-title rv d1">ASÍ DE SIMPLE</h2>
+      <p class="sec-sub rv d2">Cuatro pasos y tu negocio está en orden.</p>
     </div>
-
-    <div class="trust-grid">
-      <div class="trust-card r d1">
-        <span class="trust-icon" aria-hidden="true">🏛️</span>
-        <div class="trust-name">Tax Preparer IRS</div>
-        <p class="trust-desc">Registrados ante el IRS. Tu declaración la firma un profesional autorizado — no un notario, no alguien sin credenciales.</p>
-        <a href="https://www.irs.gov/taxpros" target="_blank" rel="noopener" class="ptin-badge">Verificable en IRS.gov/taxpros</a>
+    <div class="proc-g">
+      <div class="ps rv d1">
+        <div class="ps-n">01</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></div>
+        <div class="ps-lbl">Conversación<br>gratuita</div>
       </div>
-
-      <div class="trust-card r d2">
-        <span class="trust-icon" aria-hidden="true">🎓</span>
-        <div class="trust-name">Enrolled Agent</div>
-        <p class="trust-desc">Respaldados por Enrolled Agents certificados para casos complejos ante el IRS. La máxima credencial fiscal en USA.</p>
+      <div class="ps rv d2">
+        <div class="ps-n">02</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></div>
+        <div class="ps-lbl">Envías<br>tu información</div>
       </div>
-
-      <div class="trust-card r d3">
-        <span class="trust-icon" aria-hidden="true">🤝</span>
-        <div class="trust-name">Comunidad Latina</div>
-        <p class="trust-desc">Entendemos tu situación: ITIN en lugar de SSN, negocios en efectivo, dinero al exterior. Hablamos tu idioma — literal y figurativamente.</p>
+      <div class="ps rv d3">
+        <div class="ps-n">03</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <div class="ps-lbl">Gestionamos<br>todo</div>
       </div>
-    </div>
-
-    <!-- Trust statement replacing fake testimonials -->
-    <div class="trust-statement r d2">
-      <p>
-        <span>Atendemos clientes en todo el territorio nacional</span>
-        &nbsp;·&nbsp;
-        Servicio 100% virtual en español
-      </p>
+      <div class="ps rv d4">
+        <div class="ps-n">04</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <div class="ps-lbl">Recibes tus<br>documentos</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ FAQ — black, 5 questions with exact content ═══ -->
-<section class="section section-top" id="faq">
+<!-- CREDENCIALES -->
+<section class="section cred-s" id="credenciales">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label r">Preguntas frecuentes</div>
-      <h2 class="sec-title r d1">Lo que más <span class="gold">preguntan</span></h2>
-      <p class="sec-sub r d2">¿Tienes una duda diferente? Escríbenos por WhatsApp — respondemos en menos de 2 horas.</p>
+      <div class="label rv">Por qué elegirnos</div>
+      <h2 class="sec-title rv d1" style="color:var(--black)">CREDENCIALES REALES,<br>RESULTADOS REALES.</h2>
+      <p class="sec-sub rv d2" style="color:rgba(10,10,10,.55)">No somos notarios, no somos improvisados. Somos Tax Preparers registrados ante el IRS respaldados por Enrolled Agents certificados.</p>
     </div>
-
-    <div class="faq-list">
-
-      <details class="faq-item r d1">
-        <summary>¿Necesito SSN para abrir LLC en Florida?</summary>
-        <p class="faq-answer">No necesitas SSN para la LLC. Solo necesitas SSN o ITIN para el EIN. Si no tienes ninguno, te ayudamos con el ITIN primero y después tramitamos tu LLC + EIN. Todo el proceso se hace de forma virtual.</p>
-      </details>
-
-      <details class="faq-item r d2">
-        <summary>¿Cuánto tarda formar una LLC?</summary>
-        <p class="faq-answer">5-10 días hábiles para la aprobación del Estado de Florida, más 1 día hábil para el EIN del IRS. Una vez que tienes ambos, tu negocio está listo para operar legalmente en USA.</p>
-      </details>
-
-      <details class="faq-item r d3">
-        <summary>¿Qué diferencia hay entre Tax Preparer y CPA?</summary>
-        <p class="faq-answer">Un Tax Preparer registrado ante el IRS está autorizado para preparar y firmar declaraciones de impuestos. No somos una firma de auditoría — somos especialistas en taxes y bookkeeping, respaldados por Enrolled Agents certificados para casos complejos ante el IRS.</p>
-      </details>
-
-      <details class="faq-item r d1">
-        <summary>¿Puedo abrir una LLC viviendo fuera de USA?</summary>
-        <p class="faq-answer">Sí. Solo necesitas un Registered Agent en Florida, que nosotros coordinamos por ti. Puedes ser dueño de una LLC en USA sin vivir aquí, y el proceso es completamente virtual.</p>
-      </details>
-
-      <details class="faq-item r d2">
-        <summary>¿El bookkeeping incluye taxes anuales?</summary>
-        <p class="faq-answer">En el plan Business: taxes de empresa incluidos desde el mes 7 de contrato. En el plan Premium: taxes de empresa incluidos desde el mes 7, más un 10% de descuento en taxes individuales. Ambos planes incluyen preparación anual de reportes para facilitar la declaración.</p>
-      </details>
-
+    <div class="cred-g">
+      <div class="cc-card rv d1">
+        <div class="cc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg></div>
+        <div class="cc-title">TAX PREPARER IRS</div>
+        <p class="cc-desc">Registrados ante el IRS. Tu declaración la firma un profesional autorizado — no un notario, no alguien sin credenciales.</p>
+        <a href="https://www.irs.gov/taxpros" target="_blank" rel="noopener" class="cc-badge">Verificable en IRS.gov/taxpros →</a>
+      </div>
+      <div class="cc-card rv d2">
+        <div class="cc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg></div>
+        <div class="cc-title">ENROLLED AGENT</div>
+        <p class="cc-desc">Respaldados por Enrolled Agents certificados para casos complejos ante el IRS. La máxima credencial fiscal en USA.</p>
+      </div>
+      <div class="cc-card rv d3">
+        <div class="cc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg></div>
+        <div class="cc-title">COMUNIDAD LATINA</div>
+        <p class="cc-desc">Entendemos tu situación: ITIN en lugar de SSN, negocios en efectivo, dinero al exterior. Hablamos tu idioma — literal y figurativamente.</p>
+      </div>
+    </div>
+    <div class="trust-st rv d2">
+      <p><span>Atendemos clientes en todo el territorio nacional</span> &nbsp;·&nbsp; Servicio 100% virtual en español</p>
     </div>
   </div>
 </section>
 
-<!-- ═══ CONTACTO — cream ═══ -->
-<section class="section section-top bg-cream" id="contacto">
+<!-- RESULTADOS -->
+<section class="section res-s" id="resultados">
   <div class="wrap">
-    <div class="contact-grid">
+    <div class="sec-head">
+      <div class="label rv">Casos reales</div>
+      <h2 class="sec-title rv d1">RESULTADOS QUE HABLAN</h2>
+      <p class="sec-sub rv d2">Clientes reales, resultados verificables. Sin nombres por privacidad.</p>
+    </div>
+    <div class="res-g">
+      <div class="rc rv d1">
+        <span class="rc-tag">CASO REAL · CLIENTE ACTIVO</span>
+        <div class="rc-title">LLC formada en 8 días</div>
+        <div class="rc-detail">Negocio de construcción · Miami, FL<br>Sin SSN, solo ITIN. Proceso 100% virtual.</div>
+        <div class="rc-out">Hoy: <span>cliente bookkeeping mensual Business</span></div>
+      </div>
+      <div class="rc rv d2">
+        <span class="rc-tag">CASO REAL · CLIENTE ACTIVO</span>
+        <div class="rc-title">ITIN desde Colombia</div>
+        <div class="rc-detail">Sin salir de su país · Proceso completamente virtual.<br>Tiempo total: 6 semanas desde aplicación.</div>
+        <div class="rc-out">Hoy: <span>LLC activa en Florida con EIN</span></div>
+      </div>
+      <div class="rc rv d3">
+        <span class="rc-tag">CASO REAL · CLIENTE ACTIVO</span>
+        <div class="rc-title">Annual Report a tiempo</div>
+        <div class="rc-detail">Dueña de salón de belleza · Orlando, FL<br>Presentado antes del deadline estatal.</div>
+        <div class="rc-out">Evitó: <span>multa $400 del Estado de Florida</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div class="contact-left">
-        <div class="label r">Contáctanos</div>
-        <h2 class="big-h r d1">¿Listo para<br><span>empezar?</span></h2>
-        <p class="r d2">Escríbenos ahora por WhatsApp o déjanos tus datos. Te contactamos en menos de 2 horas hábiles. Sin compromisos.</p>
+<!-- FAQ -->
+<section class="section faq-s" id="faq">
+  <div class="wrap">
+    <div class="faq-top">
+      <div>
+        <div class="label rv" style="margin-bottom:.5rem">Preguntas frecuentes</div>
+        <h2 class="sec-title rv d1">LO QUE MÁS<br>PREGUNTAN</h2>
+        <p class="sec-sub rv d2" style="text-align:left;margin:0;margin-top:.75rem">¿Tienes una duda diferente? Escríbenos —<br>respondemos en menos de 2 horas.</p>
+      </div>
+      <div class="faq-mw rv d2">
+        <div class="faq-bub">Vamos por partes.</div>
+        <img src="assets/images/max.png" alt="MAX" class="faq-mi" loading="lazy" width="150" height="190">
+      </div>
+    </div>
+    <div class="faq-l">
+      <details class="fi">
+        <summary class="faq-q">¿Necesito SSN para abrir una LLC en Florida?</summary>
+        <p class="fa">No. Puedes abrir una LLC en Florida sin SSN. Solo necesitas SSN o ITIN para solicitar el EIN (número fiscal del negocio). Si no tienes ninguno, te ayudamos con el ITIN primero y luego procedemos con la LLC.</p>
+      </details>
+      <details class="fi">
+        <summary class="faq-q">¿Cuánto tarda el proceso de formación de LLC?</summary>
+        <p class="fa">Entre 5 y 10 días hábiles para que el Estado de Florida apruebe tu LLC, más 1 día hábil para obtener el EIN del IRS. En total, en menos de 2 semanas tienes todos tus documentos listos para operar.</p>
+      </details>
+      <details class="fi">
+        <summary class="faq-q">¿Qué credenciales tienen para preparar mis taxes?</summary>
+        <p class="fa">Somos Tax Preparers registrados ante el IRS con PTIN activo, lo que nos autoriza a preparar y firmar declaraciones de impuestos federales. Para casos complejos, trabajamos junto a Enrolled Agents certificados — la credencial tributaria más alta que otorga el IRS. Puedes verificarnos en IRS.gov/taxpros.</p>
+      </details>
+      <details class="fi">
+        <summary class="faq-q">¿Puedo abrir una LLC viviendo fuera de USA?</summary>
+        <p class="fa">Sí. No necesitas vivir en Florida ni en EE.UU. para tener una LLC en Florida. Solo necesitas un Registered Agent con dirección en Florida, que nosotros coordinamos. Todo el proceso es 100% virtual.</p>
+      </details>
+      <details class="fi">
+        <summary class="faq-q">¿El bookkeeping mensual incluye la preparación de taxes anuales?</summary>
+        <p class="fa">En el plan Business ($297/mes): taxes de empresa con 50% de descuento durante los primeros 6 meses, e incluidos sin costo adicional desde el mes 7. En el plan Premium ($497/mes): taxes de empresa incluidos desde el mes 7 más 10% de descuento en taxes individuales del dueño.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-        <a href="https://wa.me/14707200373?text=Hola%20MaxTax360%C2%B0%2C%20quiero%20información%20sobre%20sus%20servicios" target="_blank" rel="noopener" class="wa-big r d3">
+<!-- CONTACTO -->
+<section class="section cont-s" id="contacto">
+  <div class="wrap">
+    <div class="cont-g">
+      <div class="cont-l">
+        <div class="label rv">Contáctanos</div>
+        <h2 class="bigh rv d1">¿LISTO PARA<br><span>EMPEZAR?</span></h2>
+        <p class="rv d2">Escríbenos ahora por WhatsApp o déjanos tus datos. Te contactamos en menos de 2 horas hábiles. Sin compromisos.</p>
+        <a href="https://wa.me/14707200373?text=Hola%20MaxTax360%C2%B0%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="wa-m rv d3">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>
           Escribir por WhatsApp
         </a>
-
-        <div class="contact-info-list r d4">
-          <a href="https://wa.me/14707200373" target="_blank" rel="noopener" class="ci-item">WhatsApp: +1 (470) 720-0373</a>
-          <a href="https://instagram.com/maxtax360" target="_blank" rel="noopener" class="ci-item">Instagram: @maxtax360</a>
-          <a href="mailto:360maxtax@gmail.com" class="ci-item">Email: 360maxtax@gmail.com</a>
-          <div class="ci-item">Horario: Lun – Vie, 9 am – 6 pm EST</div>
+        <div class="ci-lst rv d4">
+          <a href="https://wa.me/14707200373" target="_blank" rel="noopener" class="ci">WhatsApp: +1 (470) 720-0373</a>
+          <a href="mailto:360maxtax@gmail.com" class="ci">Email: 360maxtax@gmail.com</a>
+          <a href="https://instagram.com/maxtax360" target="_blank" rel="noopener" class="ci">Instagram: @maxtax360</a>
+          <div class="ci">Horario: Lun – Vie, 9 am – 6 pm EST</div>
+        </div>
+        <div class="cont-mx rv d4">
+          <div class="cont-bub">Escríbenos hoy.</div>
+          <img src="assets/images/max.png" alt="MAX" class="cont-mxi" loading="lazy" width="150" height="190">
         </div>
       </div>
-
-      <div class="form-card r-r">
-        <div id="formWrap">
-          <div class="form-title">Solicitar Información</div>
-          <div class="form-note">Te respondemos en menos de 2 horas hábiles.</div>
-
-          <form id="contactForm" novalidate>
-            <div class="fg">
-              <label class="fl" for="c-name">Nombre completo</label>
-              <input type="text" id="c-name" class="fi" placeholder="Tu nombre" required autocomplete="name">
-              <div class="field-err" id="err-name">Por favor ingresa tu nombre.</div>
-            </div>
-            <div class="fg">
-              <label class="fl" for="c-phone">WhatsApp / Teléfono</label>
-              <input type="tel" id="c-phone" class="fi" placeholder="+1 (000) 000-0000" required autocomplete="tel">
-              <div class="field-err" id="err-phone">Por favor ingresa tu número de teléfono.</div>
-            </div>
-            <div class="fg">
-              <label class="fl" for="c-service">¿Qué necesitas?</label>
-              <select id="c-service" class="fi" required>
-                <option value="" disabled selected>Selecciona un servicio</option>
-                <optgroup label="Servicios Puntuales">
-                  <option>LLC + EIN ($350)</option>
-                  <option>LLC + EIN + Operating Agreement ($497)</option>
-                  <option>Operating Agreement ($197)</option>
-                  <option>ITIN Application — dentro de USA ($200)</option>
-                  <option>ITIN Application — fuera de USA ($300)</option>
-                  <option>Annual Report Florida ($200)</option>
-                  <option>EIN Solo ($97)</option>
-                  <option>Taxes Individuales ($150–$350)</option>
-                  <option>Taxes Negocios ($300–$600)</option>
-                  <option>Consultoría 1h ($97)</option>
-                  <option>Consultoría 30 min ($57)</option>
-                </optgroup>
-                <optgroup label="Bookkeeping Mensual">
-                  <option>Plan Starter ($147/mes)</option>
-                  <option>Plan Business ($297/mes)</option>
-                  <option>Plan Premium ($497/mes)</option>
-                </optgroup>
-                <option>No estoy seguro — quiero asesoría</option>
-              </select>
-              <div class="field-err" id="err-service">Por favor selecciona un servicio.</div>
-            </div>
-            <div class="fg">
-              <label class="fl" for="c-msg">Mensaje (opcional)</label>
-              <textarea id="c-msg" class="fi" placeholder="Cuéntanos brevemente tu situación..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-gold btn-submit">Enviar por WhatsApp →</button>
-            <p class="privacy-note">🔒 Tu información está segura. Solo la usamos para contactarte.</p>
-          </form>
-        </div>
-
-        <div class="form-success" id="formSuccess">
-          <div class="fs-icon">✅</div>
-          <div class="fs-title">¡Listo!</div>
-          <p class="fs-sub">Tu WhatsApp se abrió con el mensaje listo. Si no se abrió automáticamente, escríbenos al <a href="https://wa.me/14707200373" style="color:var(--deep-gold);">+1 (470) 720-0373</a>.<br><br>Te respondemos en menos de 2 horas hábiles.</p>
+      <div class="rv-r">
+        <div class="fcard">
+          <div id="fwrap">
+            <div class="ftitle">SOLICITAR INFORMACIÓN</div>
+            <div class="fsub">Te respondemos en menos de 2 horas hábiles.</div>
+            <form id="cform" novalidate>
+              <div class="fg">
+                <label class="fl" for="fn">Nombre completo</label>
+                <input type="text" id="fn" class="finp" placeholder="Tu nombre" required autocomplete="name">
+                <div class="ferr" id="efn">Por favor ingresa tu nombre.</div>
+              </div>
+              <div class="fg">
+                <label class="fl" for="fp">WhatsApp / Teléfono</label>
+                <input type="tel" id="fp" class="finp" placeholder="+1 (000) 000-0000" required autocomplete="tel">
+                <div class="ferr" id="efp">Por favor ingresa tu teléfono.</div>
+              </div>
+              <div class="fg">
+                <label class="fl" for="fs">¿Qué necesitas?</label>
+                <select id="fs" class="finp" required>
+                  <option value="" disabled selected>Selecciona un servicio</option>
+                  <option>Formación de LLC</option>
+                  <option>ITIN Application</option>
+                  <option>Annual Report Florida</option>
+                  <option>Operating Agreement</option>
+                  <option>EIN</option>
+                  <option>Consultoría</option>
+                  <option>Taxes Individuales</option>
+                  <option>Taxes Negocios</option>
+                  <option>Bookkeeping Mensual</option>
+                  <option>Otro</option>
+                </select>
+                <div class="ferr" id="efs">Por favor selecciona un servicio.</div>
+              </div>
+              <div class="fg">
+                <label class="fl" for="fm">Mensaje (opcional)</label>
+                <textarea id="fm" class="finp" placeholder="Cuéntanos brevemente tu situación..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold fbtn">Enviar por WhatsApp →</button>
+              <p class="fpriv">🔒 Tu información está segura. Solo la usamos para contactarte.</p>
+            </form>
+          </div>
+          <div class="fok" id="fok">
+            <div class="fok-ico">✅</div>
+            <div class="fok-ti">¡Listo!</div>
+            <p class="fok-su">Tu WhatsApp se abrió con el mensaje listo. Si no se abrió, escríbenos al <a href="https://wa.me/14707200373" style="color:var(--deep-gold)">+1 (470) 720-0373</a>.<br>Te respondemos en menos de 2 horas.</p>
+          </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ═══ FOOTER — black ═══ -->
+<!-- FOOTER -->
 <footer>
+  <div class="fwm" aria-hidden="true">MAX</div>
   <div class="wrap">
-    <div class="footer-row">
+    <div class="fi-row">
       <div>
-        <div class="footer-logo">MaxTax<span>360°</span></div>
-        <div class="footer-tag">Tax &amp; Business Services · USA</div>
+        <div class="flogo">Max<span>Tax</span>360°</div>
+        <div class="ftag">Tax &amp; Business Services · USA</div>
       </div>
-
-      <div class="footer-center" aria-hidden="true">MAX</div>
-
-      <div class="footer-links">
+      <div style="font-family:var(--fd);font-size:3.5rem;color:rgba(245,197,24,.06);letter-spacing:.05em;user-select:none" aria-hidden="true">360°</div>
+      <div class="flinks">
         <a href="https://wa.me/14707200373" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>
           +1 (470) 720-0373
         </a>
         <a href="https://instagram.com/maxtax360" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
           @maxtax360
+        </a>
+        <a href="mailto:360maxtax@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          360maxtax@gmail.com
         </a>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <!-- FIXED: no "CPA" or "auditoría" -->
-      <p class="footer-legal">
-        © 2026 Max Tax 360 LLC · Tax Preparer registrado ante el IRS · Respaldado por Enrolled Agents certificados<br>
-        Tax &amp; Business Services para emprendedores latinos en USA
-      </p>
-      <p class="footer-legal" style="text-align:right;">
-        Servicio 100% virtual en español<br>
-        Hecho con dedicación para la comunidad latina ♥
-      </p>
+    <div class="fbot">
+      <p class="flegal">© 2026 Max Tax 360 LLC · Tax Preparer registrado ante el IRS · Respaldado por Enrolled Agents certificados<br>Tax &amp; Business Services para emprendedores latinos en USA</p>
+      <p class="flegal" style="text-align:right">Servicio 100% virtual en español<br>Hecho con dedicación para la comunidad latina ♥</p>
     </div>
   </div>
 </footer>
 
-<!-- ═══ FLOATING WHATSAPP FAB — pulsing, always visible ═══ -->
-<a
-  href="https://wa.me/14707200373?text=Hola%20MaxTax360%C2%B0%2C%20necesito%20ayuda%20con..."
-  target="_blank"
-  rel="noopener"
-  class="fab-wa"
-  aria-label="Contactar por WhatsApp"
->
+<!-- FAB -->
+<a href="https://wa.me/14707200373?text=Hola%20MaxTax360%C2%B0%2C%20necesito%20ayuda%20con..." target="_blank" rel="noopener" class="fab" aria-label="Contactar por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.532 5.855L.057 23.516a.5.5 0 00.612.612l5.686-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.389l-.36-.214-3.735.964.99-3.643-.234-.374A9.818 9.818 0 012.182 12C2.182 6.565 6.565 2.182 12 2.182S21.818 6.565 21.818 12 17.435 21.818 12 21.818z"/></svg>
-  <span class="fab-text">WhatsApp</span>
+  <span class="fab-txt">WhatsApp</span>
 </a>
 
 <script>
-  // ── Nav sticky ──
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('stuck', window.scrollY > 24);
-  }, { passive: true });
+// ── NAV ──
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
 
-  // ── Hero parallax ──
-  const parallaxBg  = document.querySelector('.hero-parallax-bg');
-  const heroSection = document.querySelector('.hero-section');
+// ── HAMBURGER ──
+const burger=document.getElementById('burger'),mob=document.getElementById('mobNav');
+function openM(){burger.classList.add('open');burger.setAttribute('aria-expanded','true');mob.classList.add('open');mob.setAttribute('aria-hidden','false');document.body.classList.add('locked')}
+function closeM(){burger.classList.remove('open');burger.setAttribute('aria-expanded','false');mob.classList.remove('open');mob.setAttribute('aria-hidden','true');document.body.classList.remove('locked')}
+burger.addEventListener('click',()=>burger.classList.contains('open')?closeM():openM());
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeM));
+document.addEventListener('keydown',e=>e.key==='Escape'&&closeM());
 
-  function updateParallax() {
-    if (!parallaxBg || !heroSection) return;
-    const scrolled = window.scrollY;
-    if (scrolled > heroSection.offsetHeight) return;
-    parallaxBg.style.transform = `translateY(${scrolled * 0.35}px)`;
-  }
+// ── WORD STAGGER H1 ──
+(function(){
+  const words=document.querySelectorAll('#heroH1 .word');
+  words.forEach((w,i)=>setTimeout(()=>w.classList.add('on'),150+i*75));
+})();
 
-  window.addEventListener('scroll', updateParallax, { passive: true });
-  updateParallax();
+// ── SCROLL REVEAL ──
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
 
-  // ── Hamburger menu ──
-  const burger    = document.getElementById('navBurger');
-  const mobileNav = document.getElementById('mobileNav');
+// ── PARALLAX HERO ──
+const hParallax=document.querySelector('.hgrid');
+const heroSec=document.querySelector('.hero');
+function parallax(){
+  if(!hParallax||!heroSec)return;
+  const s=scrollY,h=heroSec.offsetHeight;
+  if(s<h)hParallax.style.transform=`translateY(${s*.25}px)`;
+}
+window.addEventListener('scroll',parallax,{passive:true});
+parallax();
 
-  function openMenu() {
-    burger.classList.add('open');
-    burger.setAttribute('aria-expanded', 'true');
-    mobileNav.classList.add('open');
-    mobileNav.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('menu-open');
-  }
-  function closeMenu() {
-    burger.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-    mobileNav.classList.remove('open');
-    mobileNav.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('menu-open');
-  }
+// ── SAVINGS CALCULATOR ──
+const slider=document.getElementById('incSlider');
+const slVal=document.getElementById('slVal');
+const cCur=document.getElementById('cCur');
+const cOpt=document.getElementById('cOpt');
+const cSav=document.getElementById('cSav');
 
-  burger.addEventListener('click', () => {
-    burger.classList.contains('open') ? closeMenu() : openMenu();
+function fmt(n){return'$'+Math.round(n).toLocaleString('en-US')}
+function calc(inc){
+  let cr,or;
+  if(inc<50000){cr=.25;or=.21}
+  else if(inc<=150000){cr=.28;or=.21}
+  else{cr=.32;or=.23}
+  return{cur:inc*cr,opt:inc*or,sav:inc*(cr-or)};
+}
+function updateCalc(v){
+  const r=calc(v);
+  slVal.textContent=fmt(v);
+  cCur.textContent=fmt(r.cur);
+  cOpt.textContent=fmt(r.opt);
+  cSav.textContent=fmt(r.sav);
+  const pct=((v-10000)/(500000-10000)*100).toFixed(2)+'%';
+  slider.style.setProperty('--pct',pct);
+}
+slider.addEventListener('input',()=>updateCalc(+slider.value));
+updateCalc(+slider.value);
+
+// ── SMOOTH ANCHORS ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
   });
+});
 
-  // Close on any mobile nav link click
-  mobileNav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', closeMenu);
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeMenu();
-  });
-
-  // ── Scroll reveal ──
-  const revealEls = document.querySelectorAll('.r, .r-l, .r-r');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: .1, rootMargin: '0px 0px -36px 0px' });
-  revealEls.forEach(el => io.observe(el));
-
-  // ── Smooth anchor scroll ──
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-  });
-
-  // ── Contact form → WhatsApp + inline validation + success state ──
-  const form        = document.getElementById('contactForm');
-  const formWrap    = document.getElementById('formWrap');
-  const formSuccess = document.getElementById('formSuccess');
-
-  function setErr(fieldId, errId, show) {
-    document.getElementById(fieldId).classList.toggle('err', show);
-    document.getElementById(errId).classList.toggle('show', show);
-  }
-
-  ['c-name', 'c-phone', 'c-service'].forEach(id => {
-    const errId = 'err-' + id.replace('c-', '');
-    const el = document.getElementById(id);
-    el.addEventListener('input',  () => setErr(id, errId, false));
-    el.addEventListener('change', () => setErr(id, errId, false));
-  });
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const name    = document.getElementById('c-name');
-    const phone   = document.getElementById('c-phone');
-    const service = document.getElementById('c-service');
-    const msg     = document.getElementById('c-msg');
-    let valid = true;
-
-    if (!name.value.trim())  { setErr('c-name',    'err-name',    true); valid = false; }
-    if (!phone.value.trim()) { setErr('c-phone',   'err-phone',   true); valid = false; }
-    if (!service.value)      { setErr('c-service', 'err-service', true); valid = false; }
-    if (!valid) return;
-
-    let text = `Hola MaxTax360° 👋\n\n📋 *Solicitud de Información*\n`;
-    text += `• Nombre: ${name.value.trim()}\n`;
-    text += `• Teléfono: ${phone.value.trim()}\n`;
-    text += `• Servicio: ${service.value}\n`;
-    if (msg.value.trim()) text += `• Mensaje: ${msg.value.trim()}\n`;
-
-    window.open(`https://wa.me/14707200373?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    formWrap.style.display = 'none';
-    formSuccess.classList.add('show');
-  });
+// ── CONTACT FORM ──
+const cform=document.getElementById('cform');
+const fwrap=document.getElementById('fwrap');
+const fok=document.getElementById('fok');
+function setErr(id,errId,show){
+  const el=document.getElementById(id);
+  const er=document.getElementById(errId);
+  if(show){el.style.borderColor='#e05';er.style.display='block'}
+  else{el.style.borderColor='';er.style.display='none'}
+}
+cform&&cform.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fn').value.trim();
+  const phone=document.getElementById('fp').value.trim();
+  const svc=document.getElementById('fs').value;
+  const msg=document.getElementById('fm').value.trim();
+  let ok=true;
+  if(!name){setErr('fn','efn',true);ok=false}else{setErr('fn','efn',false)}
+  if(!phone){setErr('fp','efp',true);ok=false}else{setErr('fp','efp',false)}
+  if(!svc){setErr('fs','efs',true);ok=false}else{setErr('fs','efs',false)}
+  if(!ok)return;
+  const text=`Hola MaxTax360%C2%B0!%0A%0ANombre: ${encodeURIComponent(name)}%0ATel%C3%A9fono: ${encodeURIComponent(phone)}%0AServicio: ${encodeURIComponent(svc)}${msg?'%0AMensaje: '+encodeURIComponent(msg):''}`;
+  window.open(`https://wa.me/14707200373?text=${text}`,'_blank');
+  if(fwrap&&fok){fwrap.style.display='none';fok.style.display='flex'}
+});
+</script>
+</body>
+</html>
+  document.getElementById(id).classList.toggle('err',show);
+  document.getElementById(errId).classList.toggle('show',show);
+}
+['fn','fp','fs'].forEach(id=>{
+  const errId='e'+id;
+  const el=document.getElementById(id);
+  el.addEventListener('input',()=>setErr(id,errId,false));
+  el.addEventListener('change',()=>setErr(id,errId,false));
+});
+cform.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('fn'),p=document.getElementById('fp'),s=document.getElementById('fs'),m=document.getElementById('fm');
+  let ok=true;
+  if(!n.value.trim()){setErr('fn','efn',true);ok=false}
+  if(!p.value.trim()){setErr('fp','efp',true);ok=false}
+  if(!s.value){setErr('fs','efs',true);ok=false}
+  if(!ok)return;
+  const txt=`Hola MaxTax360°, soy ${n.value.trim()}. Me interesa ${s.value}. ${m.value.trim()}`.trim();
+  window.open(`https://wa.me/14707200373?text=${encodeURIComponent(txt)}`,'_blank','noopener,noreferrer');
+  fwrap.style.display='none';
+  fok.classList.add('show');
+});
 </script>
 </body>
 </html>
